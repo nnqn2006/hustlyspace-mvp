@@ -1,0 +1,11 @@
+﻿competition_slug,source_type,source_term,reason
+dbc,skill_tag,e_commerce,No canonical e-commerce skill exists in the current 53-skill taxonomy; do not substitute digital_marketing automatically.
+sv_startup,skill_tag,entrepreneurship,Broad capability label; it does not identify one canonical skill without additional context.
+bki,skill_tag,product_design,No dedicated product-design skill exists; prototyping is related but not equivalent.
+bki,skill_tag,engineering,No dedicated engineering skill exists in the current taxonomy.
+bki,skill_tag,market_validation,No exact market-validation skill; do not infer product-market fit or customer discovery without review.
+cfa_research_challenge,skill_tag,ethics,No ethics skill exists in the current taxonomy.
+hult_prize,skill_tag,social_impact,Broad domain label; no single canonical skill is equivalent.
+hult_prize,skill_tag,entrepreneurship,Broad capability label; it does not identify one canonical skill without additional context.
+hult_prize,skill_tag,design_thinking,No canonical design-thinking skill exists in the current taxonomy.
+hult_prize,skill_tag,traction,"Traction is an outcome/evidence concept, not a directly equivalent skill."

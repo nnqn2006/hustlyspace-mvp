@@ -1,0 +1,45 @@
+﻿competition_slug,edition_id,season,stage,criterion,max_points,official_numeric,note,source_ids
+dbc,DBC_2025,2025,,Applied digital business execution,,False,No official public point weights captured in this data pass.,SRC_DBC_2025_VECOM
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,semifinal,Necessity and application,20,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,semifinal,Feasibility and development potential,30,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,semifinal,Novelty and innovation,30,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,semifinal,Presentation and evidence,10,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,semifinal,Team capacity and spirit,10,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,final,Necessity / real-world application,20,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,final,Feasibility,10,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,final,Novelty and innovation,15,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,final,Business model and market development,10,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,final,Project potential,10,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,final,Resource mobilization,10,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,final,Communication and marketing,10,True,,SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,final,Implementation capability,15,True,,SRC_SV_RUBRIC_QD3344
+vylt,VYLT_2026,2026,,Problem and root-cause analysis,,False,,SRC_VYLT_2026_MOIT|SRC_VYLT_2026_SEMI_VALOMA
+vylt,VYLT_2026,2026,,Evidence reliability,,False,,SRC_VYLT_2026_MOIT|SRC_VYLT_2026_SEMI_VALOMA
+vylt,VYLT_2026,2026,,"Scientific, feasible and creative solution",,False,,SRC_VYLT_2026_MOIT|SRC_VYLT_2026_SEMI_VALOMA
+vylt,VYLT_2026,2026,,"Presentation, technology application and teamwork",,False,,SRC_VYLT_2026_MOIT|SRC_VYLT_2026_SEMI_VALOMA
+bki,BKI_2025,2025 / Season VIII,,Problem-solution fit,,False,,SRC_BKI_2025_HCMUT
+bki,BKI_2025,2025 / Season VIII,,Innovation,,False,,SRC_BKI_2025_HCMUT
+bki,BKI_2025,2025 / Season VIII,,Market feasibility,,False,,SRC_BKI_2025_HCMUT
+bki,BKI_2025,2025 / Season VIII,,Business model,,False,,SRC_BKI_2025_HCMUT
+bki,BKI_2025,2025 / Season VIII,,Prototype quality,,False,,SRC_BKI_2025_HCMUT
+bki,BKI_2025,2025 / Season VIII,,Team capacity and presentation,,False,,SRC_BKI_2025_HCMUT
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,global_2025_26,Innovative,5,True,,SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,global_2025_26,Sustainable,5,True,,SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,global_2025_26,Inclusive,5,True,,SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,global_2025_26,Feasible,5,True,,SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,global_2025_26,Scalable,5,True,,SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,global_2025_26,"Team criteria (ambition, resilience, judgment, empathy, learning agility)",25,True,Separate team assessment; business and team evaluations carry equal weight per rules.,SRC_BRANDSTORM_RULES_2026
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,written_report,Business Description,5,True,,SRC_CFA_REPORT_GUIDELINES
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,written_report,Industry Overview & Competitive Positioning,10,True,,SRC_CFA_REPORT_GUIDELINES
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,written_report,Investment Summary,15,True,,SRC_CFA_REPORT_GUIDELINES
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,written_report,Valuation,20,True,,SRC_CFA_REPORT_GUIDELINES
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,written_report,Financial Analysis,20,True,,SRC_CFA_REPORT_GUIDELINES
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,written_report,Investment Risks,15,True,,SRC_CFA_REPORT_GUIDELINES
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,written_report,"Environmental, Social and Governance",15,True,,SRC_CFA_REPORT_GUIDELINES
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),all_stages,Team,,False,,SRC_HULT_CRITERIA
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),all_stages,Idea,,False,,SRC_HULT_CRITERIA
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),all_stages,Impact / SDG alignment,,False,,SRC_HULT_CRITERIA
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),all_stages,Business viability,,False,,SRC_HULT_CRITERIA
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),nationals,Product-market fit and go-to-market strategy,,False,,SRC_HULT_CRITERIA
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),incubator,Traction,,False,,SRC_HULT_CRITERIA
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),finals,Scaling,,False,,SRC_HULT_CRITERIA

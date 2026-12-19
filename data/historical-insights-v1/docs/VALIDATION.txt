@@ -1,0 +1,9 @@
+JSON parse: PASS
+Competition count: 7
+Source count: 24
+Metric rows: 56
+Round rows: 35
+Rubric rows: 44
+Source references: all resolved
+SQL: schema file present
+Note: validates package structure/references only, not automated primary-source verification.

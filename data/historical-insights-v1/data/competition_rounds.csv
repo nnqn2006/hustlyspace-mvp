@@ -1,0 +1,36 @@
+﻿competition_slug,edition_id,season,round_order,round_name,source_ids
+dbc,DBC_2025,2025,1,Preliminary screening,SRC_DBC_2025_VECOM
+dbc,DBC_2025,2025,2,Qualifying round,SRC_DBC_2025_VECOM
+dbc,DBC_2025,2025,3,Semifinal,SRC_DBC_2025_VECOM
+dbc,DBC_2025,2025,4,Grand final,SRC_DBC_2025_VECOM
+dbc,DBC_2026,2026,1,Registration,SRC_DBC_2026_VECOM
+dbc,DBC_2026,2026,2,Preliminary round,SRC_DBC_2026_VECOM
+dbc,DBC_2026,2026,3,Qualifying round,SRC_DBC_2026_VECOM
+dbc,DBC_2026,2026,4,Semifinal,SRC_DBC_2026_VECOM
+dbc,DBC_2026,2026,5,Final,SRC_DBC_2026_VECOM
+sv_startup,SVS_2025_SEASON_VII,2025 / Season VII,1,Preliminary screening,SRC_SV_2025_MOET_PORTAL|SRC_SV_2025_NHANDAN
+sv_startup,SVS_2025_SEASON_VII,2025 / Season VII,2,Semifinal,SRC_SV_2025_MOET_PORTAL|SRC_SV_2025_NHANDAN
+sv_startup,SVS_2025_SEASON_VII,2025 / Season VII,3,National final,SRC_SV_2025_MOET_PORTAL|SRC_SV_2025_NHANDAN
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,1,Preliminary screening,SRC_SV_2026_DDDN|SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,2,Semifinal,SRC_SV_2026_DDDN|SRC_SV_RUBRIC_QD3344
+sv_startup,SVS_2026_SEASON_VIII,2026 / Season VIII,3,National final,SRC_SV_2026_DDDN|SRC_SV_RUBRIC_QD3344
+vylt,VYLT_2026,2026,1,University selection,SRC_VYLT_2026_MOIT|SRC_VYLT_2026_SEMI_VALOMA
+vylt,VYLT_2026,2026,2,Regional semifinal,SRC_VYLT_2026_MOIT|SRC_VYLT_2026_SEMI_VALOMA
+vylt,VYLT_2026,2026,3,National final,SRC_VYLT_2026_MOIT|SRC_VYLT_2026_SEMI_VALOMA
+bki,BKI_2025,2025 / Season VIII,1,Registration / project selection,SRC_BKI_2025_HCMUT
+bki,BKI_2025,2025 / Season VIII,2,Grand Final,SRC_BKI_2025_HCMUT
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,1,Registration and team formation,SRC_BRANDSTORM_VN_2025_LOREAL|SRC_BRANDSTORM_VN_2025_THANHNIEN|SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,2,Case submission,SRC_BRANDSTORM_VN_2025_LOREAL|SRC_BRANDSTORM_VN_2025_THANHNIEN|SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,3,Local selection,SRC_BRANDSTORM_VN_2025_LOREAL|SRC_BRANDSTORM_VN_2025_THANHNIEN|SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,4,Vietnam national final,SRC_BRANDSTORM_VN_2025_LOREAL|SRC_BRANDSTORM_VN_2025_THANHNIEN|SRC_BRANDSTORM_RULES_2026
+brandstorm,BRANDSTORM_VN_2025,2025 / Vietnam National Final,5,International final,SRC_BRANDSTORM_VN_2025_LOREAL|SRC_BRANDSTORM_VN_2025_THANHNIEN|SRC_BRANDSTORM_RULES_2026
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,1,University team / local competition,SRC_CFA_VN_2025_26_FILI|SRC_CFA_VN_2025_26_PVI|SRC_CFA_REPORT_GUIDELINES|SRC_CFA_STUDENTS
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,2,National final,SRC_CFA_VN_2025_26_FILI|SRC_CFA_VN_2025_26_PVI|SRC_CFA_REPORT_GUIDELINES|SRC_CFA_STUDENTS
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,3,Subregional,SRC_CFA_VN_2025_26_FILI|SRC_CFA_VN_2025_26_PVI|SRC_CFA_REPORT_GUIDELINES|SRC_CFA_STUDENTS
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,4,Regional,SRC_CFA_VN_2025_26_FILI|SRC_CFA_VN_2025_26_PVI|SRC_CFA_REPORT_GUIDELINES|SRC_CFA_STUDENTS
+cfa_research_challenge,CFA_VN_2025_26,2025/26 Vietnam,5,Global final,SRC_CFA_VN_2025_26_FILI|SRC_CFA_VN_2025_26_PVI|SRC_CFA_REPORT_GUIDELINES|SRC_CFA_STUDENTS
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),1,Qualifiers,SRC_HULT_HOW|SRC_HULT_CRITERIA|SRC_HULT_QUALIFIERS
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),2,Nationals,SRC_HULT_HOW|SRC_HULT_CRITERIA|SRC_HULT_QUALIFIERS
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),3,Digital Incubator,SRC_HULT_HOW|SRC_HULT_CRITERIA|SRC_HULT_QUALIFIERS
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),4,Global Accelerator,SRC_HULT_HOW|SRC_HULT_CRITERIA|SRC_HULT_QUALIFIERS
+hult_prize,HULT_GLOBAL_UNDATED,Current global qualifier reference (season year not specified on source page),5,Global Finals,SRC_HULT_HOW|SRC_HULT_CRITERIA|SRC_HULT_QUALIFIERS

@@ -1,0 +1,192 @@
+{
+  "version": "1.0.0",
+  "notice": "All mappings in this file are curated hypotheses for human review. They are not official organizer requirements and must not be used by matching until verification_status becomes approved.",
+  "proposals": [
+    {"edition_id":"DBC_2025","criterion_name":"Applied digital business execution","suggestions":[
+      {"skill_id":"digital_marketing","relationship_type":"primary","rationale":"Suggested from the competition's digital-business domain and track context; the generic criterion itself does not specify this skill. Requires reviewer validation."},
+      {"skill_id":"sales_strategy","relationship_type":"supporting","rationale":"Potentially relevant to online-sales execution, but not explicitly named in the captured criterion. Requires reviewer validation."},
+      {"skill_id":"data_analysis","relationship_type":"supporting","rationale":"Potentially supports evidence-based digital-business execution; not an official rubric mapping."},
+      {"skill_id":"business_model_design","relationship_type":"supporting","rationale":"Potentially relevant to digital-business ideas; not an official rubric mapping."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Necessity and application","suggestions":[
+      {"skill_id":"problem_solving","relationship_type":"primary","rationale":"Interpreting a real need and its application requires problem framing and solution reasoning."},
+      {"skill_id":"customer_discovery","relationship_type":"supporting","rationale":"Customer or beneficiary discovery can provide evidence of the need; this is an inferred supporting skill."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Feasibility and development potential","suggestions":[
+      {"skill_id":"financial_feasibility","relationship_type":"primary","rationale":"Feasibility commonly includes financial viability; confirm against the complete official scorecard."},
+      {"skill_id":"business_model_design","relationship_type":"supporting","rationale":"A coherent business model can support assessment of development potential."},
+      {"skill_id":"implementation_execution","relationship_type":"supporting","rationale":"Execution capability can support the feasibility of developing the project."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Novelty and innovation","suggestions":[
+      {"skill_id":"innovation","relationship_type":"primary","rationale":"Direct semantic alignment with novelty and innovation."},
+      {"skill_id":"opportunity_identification","relationship_type":"supporting","rationale":"Recognising an unmet need can underpin a novel solution."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Presentation and evidence","suggestions":[
+      {"skill_id":"presentation","relationship_type":"primary","rationale":"Direct alignment with the presentation component."},
+      {"skill_id":"evidence_evaluation","relationship_type":"primary","rationale":"The criterion explicitly references evidence; skill mapping is inferred from the wording."},
+      {"skill_id":"written_communication","relationship_type":"supporting","rationale":"Written evidence and supporting materials may be relevant; verify against the official deliverables."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Team capacity and spirit","suggestions":[
+      {"skill_id":"teamwork","relationship_type":"primary","rationale":"Direct alignment with team capacity and team collaboration."},
+      {"skill_id":"leadership","relationship_type":"supporting","rationale":"Leadership may contribute to team capability but is not separately specified in the criterion."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Necessity / real-world application","suggestions":[
+      {"skill_id":"problem_solving","relationship_type":"primary","rationale":"Real-world application requires defining and addressing a concrete problem."},
+      {"skill_id":"customer_discovery","relationship_type":"supporting","rationale":"Discovery can validate whether the real-world need exists."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Feasibility","suggestions":[
+      {"skill_id":"financial_feasibility","relationship_type":"primary","rationale":"Financial viability is one possible dimension of feasibility; confirm the criterion's full scope."},
+      {"skill_id":"implementation_execution","relationship_type":"supporting","rationale":"Delivery capability may support operational feasibility."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Novelty and innovation","suggestions":[
+      {"skill_id":"innovation","relationship_type":"primary","rationale":"Direct semantic alignment with the official criterion."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Business model and market development","suggestions":[
+      {"skill_id":"business_model_design","relationship_type":"primary","rationale":"Direct alignment with business model design."},
+      {"skill_id":"market_research","relationship_type":"supporting","rationale":"Market development decisions should be supported by market understanding."},
+      {"skill_id":"go_to_market_strategy","relationship_type":"supporting","rationale":"Go-to-market planning is a plausible component of market development."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Project potential","suggestions":[
+      {"skill_id":"strategic_planning","relationship_type":"supporting","rationale":"Assessing project potential may require a credible development direction; inferred, not explicitly named."},
+      {"skill_id":"scalability_planning","relationship_type":"supporting","rationale":"Scalability may contribute to potential, subject to confirmation against the full scorecard."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Resource mobilization","suggestions":[
+      {"skill_id":"resource_mobilization","relationship_type":"primary","rationale":"Direct semantic alignment with resource mobilization."},
+      {"skill_id":"stakeholder_management","relationship_type":"supporting","rationale":"Partnership and stakeholder coordination can support resource mobilisation."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Communication and marketing","suggestions":[
+      {"skill_id":"marketing_strategy","relationship_type":"primary","rationale":"The criterion explicitly includes marketing."},
+      {"skill_id":"presentation","relationship_type":"supporting","rationale":"Communication may include presentation, but confirm the assessment format."},
+      {"skill_id":"digital_marketing","relationship_type":"supporting","rationale":"Digital marketing may be relevant depending on the project context; not explicitly specified."}
+    ]},
+    {"edition_id":"SVS_2026_SEASON_VIII","criterion_name":"Implementation capability","suggestions":[
+      {"skill_id":"implementation_execution","relationship_type":"primary","rationale":"Direct semantic alignment with implementation capability."},
+      {"skill_id":"operations_management","relationship_type":"supporting","rationale":"Operational planning may support implementation; inferred from the criterion."}
+    ]},
+    {"edition_id":"VYLT_2026","criterion_name":"Problem and root-cause analysis","suggestions":[
+      {"skill_id":"problem_solving","relationship_type":"primary","rationale":"Direct alignment with problem and root-cause analysis."},
+      {"skill_id":"critical_thinking","relationship_type":"supporting","rationale":"Structured reasoning supports root-cause analysis."}
+    ]},
+    {"edition_id":"VYLT_2026","criterion_name":"Evidence reliability","suggestions":[
+      {"skill_id":"evidence_evaluation","relationship_type":"primary","rationale":"Direct alignment with evaluating reliability of evidence."},
+      {"skill_id":"research_design","relationship_type":"supporting","rationale":"Research design can affect the reliability of collected evidence."}
+    ]},
+    {"edition_id":"VYLT_2026","criterion_name":"Scientific, feasible and creative solution","suggestions":[
+      {"skill_id":"problem_solving","relationship_type":"primary","rationale":"Developing a solution follows from structured problem solving."},
+      {"skill_id":"innovation","relationship_type":"primary","rationale":"The criterion explicitly includes creativity."},
+      {"skill_id":"supply_chain_management","relationship_type":"supporting","rationale":"Relevant only where the team's logistics solution concerns supply-chain design; requires context review."}
+    ]},
+    {"edition_id":"VYLT_2026","criterion_name":"Presentation, technology application and teamwork","suggestions":[
+      {"skill_id":"presentation","relationship_type":"primary","rationale":"Direct alignment with the presentation component."},
+      {"skill_id":"technology_application","relationship_type":"primary","rationale":"Direct alignment with technology application."},
+      {"skill_id":"teamwork","relationship_type":"primary","rationale":"Direct alignment with teamwork."}
+    ]},
+    {"edition_id":"BKI_2025","criterion_name":"Problem-solution fit","suggestions":[
+      {"skill_id":"customer_discovery","relationship_type":"primary","rationale":"Problem-solution fit is commonly supported by validated customer or user needs."},
+      {"skill_id":"problem_solving","relationship_type":"supporting","rationale":"Structured problem framing supports solution fit."}
+    ]},
+    {"edition_id":"BKI_2025","criterion_name":"Innovation","suggestions":[
+      {"skill_id":"innovation","relationship_type":"primary","rationale":"Direct semantic alignment with innovation."},
+      {"skill_id":"product_management","relationship_type":"supporting","rationale":"Product decisions can translate innovation into a usable offering."}
+    ]},
+    {"edition_id":"BKI_2025","criterion_name":"Market feasibility","suggestions":[
+      {"skill_id":"market_research","relationship_type":"primary","rationale":"Market evidence is central to assessing market feasibility."},
+      {"skill_id":"financial_feasibility","relationship_type":"supporting","rationale":"Financial viability may be a related dimension, subject to reviewer confirmation."}
+    ]},
+    {"edition_id":"BKI_2025","criterion_name":"Business model","suggestions":[
+      {"skill_id":"business_model_design","relationship_type":"primary","rationale":"Direct semantic alignment with business model design."},
+      {"skill_id":"financial_feasibility","relationship_type":"supporting","rationale":"Financial viability can support a business model, but the source does not specify a numeric requirement."}
+    ]},
+    {"edition_id":"BKI_2025","criterion_name":"Prototype quality","suggestions":[
+      {"skill_id":"prototyping","relationship_type":"primary","rationale":"Direct alignment with building and refining prototypes."},
+      {"skill_id":"product_management","relationship_type":"supporting","rationale":"Product requirements and validation may support prototype quality."}
+    ]},
+    {"edition_id":"BKI_2025","criterion_name":"Team capacity and presentation","suggestions":[
+      {"skill_id":"teamwork","relationship_type":"primary","rationale":"Direct alignment with team capacity."},
+      {"skill_id":"presentation","relationship_type":"primary","rationale":"Direct alignment with presentation."}
+    ]},
+    {"edition_id":"BRANDSTORM_VN_2025","criterion_name":"Innovative","suggestions":[
+      {"skill_id":"innovation","relationship_type":"primary","rationale":"Direct semantic mapping from the official criterion; this mapping is still awaiting Hustlyspace review."},
+      {"skill_id":"product_management","relationship_type":"supporting","rationale":"Product framing may support innovation but is not itself an official scoring criterion."}
+    ]},
+    {"edition_id":"BRANDSTORM_VN_2025","criterion_name":"Sustainable","suggestions":[
+      {"skill_id":"sustainability_strategy","relationship_type":"primary","rationale":"Direct semantic alignment with sustainability."},
+      {"skill_id":"impact_measurement","relationship_type":"supporting","rationale":"Impact measurement may help substantiate sustainability claims; inferred supporting skill."}
+    ]},
+    {"edition_id":"BRANDSTORM_VN_2025","criterion_name":"Inclusive","suggestions":[
+      {"skill_id":"inclusive_design","relationship_type":"primary","rationale":"Direct semantic alignment with inclusive design."},
+      {"skill_id":"empathy","relationship_type":"supporting","rationale":"Understanding diverse user needs may support inclusive design."}
+    ]},
+    {"edition_id":"BRANDSTORM_VN_2025","criterion_name":"Feasible","suggestions":[
+      {"skill_id":"implementation_execution","relationship_type":"primary","rationale":"Execution planning supports feasibility."},
+      {"skill_id":"financial_feasibility","relationship_type":"supporting","rationale":"Financial viability is one dimension of feasibility; the official criterion may be broader."}
+    ]},
+    {"edition_id":"BRANDSTORM_VN_2025","criterion_name":"Scalable","suggestions":[
+      {"skill_id":"scalability_planning","relationship_type":"primary","rationale":"Direct semantic alignment with scalability planning."},
+      {"skill_id":"go_to_market_strategy","relationship_type":"supporting","rationale":"Market expansion choices may support scalability; inferred supporting skill."}
+    ]},
+    {"edition_id":"BRANDSTORM_VN_2025","criterion_name":"Team criteria (ambition, resilience, judgment, empathy, learning agility)","suggestions":[
+      {"skill_id":"resilience_adaptability","relationship_type":"primary","rationale":"Maps to the resilience component explicitly named in the combined team criterion."},
+      {"skill_id":"judgement_decision_making","relationship_type":"primary","rationale":"Maps to the judgement component explicitly named in the combined team criterion."},
+      {"skill_id":"empathy","relationship_type":"primary","rationale":"Maps to the empathy component explicitly named in the combined team criterion."},
+      {"skill_id":"learning_agility","relationship_type":"primary","rationale":"Maps to the learning-agility component explicitly named in the combined team criterion."},
+      {"skill_id":"leadership","relationship_type":"supporting","rationale":"Ambition may be related to initiative or leadership, but this is an inferred supporting mapping."}
+    ]},
+    {"edition_id":"CFA_VN_2025_26","criterion_name":"Business Description","suggestions":[
+      {"skill_id":"industry_analysis","relationship_type":"supporting","rationale":"A business description commonly requires company and industry context; verify against full scoring guidance."},
+      {"skill_id":"written_communication","relationship_type":"primary","rationale":"The criterion is assessed through a written research report."}
+    ]},
+    {"edition_id":"CFA_VN_2025_26","criterion_name":"Industry Overview & Competitive Positioning","suggestions":[
+      {"skill_id":"industry_analysis","relationship_type":"primary","rationale":"Direct semantic alignment with industry overview."},
+      {"skill_id":"competitive_analysis","relationship_type":"primary","rationale":"Direct semantic alignment with competitive positioning."}
+    ]},
+    {"edition_id":"CFA_VN_2025_26","criterion_name":"Investment Summary","suggestions":[
+      {"skill_id":"investment_research","relationship_type":"primary","rationale":"Investment summary requires synthesising an investment thesis and recommendation."},
+      {"skill_id":"written_communication","relationship_type":"supporting","rationale":"The summary is part of a written report."},
+      {"skill_id":"critical_thinking","relationship_type":"supporting","rationale":"A defensible recommendation requires reasoned judgement."}
+    ]},
+    {"edition_id":"CFA_VN_2025_26","criterion_name":"Valuation","suggestions":[
+      {"skill_id":"equity_valuation","relationship_type":"primary","rationale":"Direct semantic alignment with equity valuation."},
+      {"skill_id":"financial_modeling","relationship_type":"supporting","rationale":"Financial models commonly support valuation analysis."}
+    ]},
+    {"edition_id":"CFA_VN_2025_26","criterion_name":"Financial Analysis","suggestions":[
+      {"skill_id":"financial_statement_analysis","relationship_type":"primary","rationale":"Direct semantic alignment with financial analysis in an equity research report."},
+      {"skill_id":"data_analysis","relationship_type":"supporting","rationale":"Quantitative analysis supports interpretation of financial information."}
+    ]},
+    {"edition_id":"CFA_VN_2025_26","criterion_name":"Investment Risks","suggestions":[
+      {"skill_id":"risk_analysis","relationship_type":"primary","rationale":"Direct semantic alignment with investment risk analysis."}
+    ]},
+    {"edition_id":"CFA_VN_2025_26","criterion_name":"Environmental, Social and Governance","suggestions":[
+      {"skill_id":"esg_analysis","relationship_type":"primary","rationale":"Direct semantic alignment with ESG analysis."}
+    ]},
+    {"edition_id":"HULT_GLOBAL_UNDATED","criterion_name":"Team","suggestions":[
+      {"skill_id":"teamwork","relationship_type":"primary","rationale":"Team assessment is related to collaboration; full criterion descriptors should be reviewed."},
+      {"skill_id":"leadership","relationship_type":"supporting","rationale":"Leadership may support team effectiveness; inferred mapping."}
+    ]},
+    {"edition_id":"HULT_GLOBAL_UNDATED","criterion_name":"Idea","suggestions":[
+      {"skill_id":"opportunity_identification","relationship_type":"primary","rationale":"Idea development is linked to recognising a meaningful opportunity."},
+      {"skill_id":"innovation","relationship_type":"supporting","rationale":"Novelty and usefulness are plausible dimensions of idea evaluation."}
+    ]},
+    {"edition_id":"HULT_GLOBAL_UNDATED","criterion_name":"Impact / SDG alignment","suggestions":[
+      {"skill_id":"impact_measurement","relationship_type":"primary","rationale":"Impact assessment requires defining and evaluating intended outcomes."},
+      {"skill_id":"sdg_alignment","relationship_type":"primary","rationale":"Direct semantic alignment with SDG alignment."}
+    ]},
+    {"edition_id":"HULT_GLOBAL_UNDATED","criterion_name":"Business viability","suggestions":[
+      {"skill_id":"business_model_design","relationship_type":"primary","rationale":"A viable venture needs a coherent value-creation and capture model."},
+      {"skill_id":"financial_feasibility","relationship_type":"supporting","rationale":"Financial feasibility is a related dimension of business viability."}
+    ]},
+    {"edition_id":"HULT_GLOBAL_UNDATED","criterion_name":"Product-market fit and go-to-market strategy","suggestions":[
+      {"skill_id":"product_market_fit","relationship_type":"primary","rationale":"Direct semantic alignment with product-market fit."},
+      {"skill_id":"go_to_market_strategy","relationship_type":"primary","rationale":"Direct semantic alignment with go-to-market strategy."},
+      {"skill_id":"market_research","relationship_type":"supporting","rationale":"Market understanding may support both product-market fit and launch choices."}
+    ]},
+    {"edition_id":"HULT_GLOBAL_UNDATED","criterion_name":"Traction","suggestions":[
+      {"skill_id":"data_analysis","relationship_type":"supporting","rationale":"Traction claims should be supported by analysis of performance indicators."},
+      {"skill_id":"sales_strategy","relationship_type":"supporting","rationale":"Commercial traction may involve sales and customer acquisition; verify against official stage guidance."}
+    ]},
+    {"edition_id":"HULT_GLOBAL_UNDATED","criterion_name":"Scaling","suggestions":[
+      {"skill_id":"scalability_planning","relationship_type":"primary","rationale":"Direct semantic alignment with scaling."},
+      {"skill_id":"strategic_planning","relationship_type":"supporting","rationale":"Scaling requires priorities and a growth direction."}
+    ]}
+  ]
+}

@@ -1,0 +1,2035 @@
+{
+  "dataset_name": "Hustlyspace Historical Insights Seed Dataset",
+  "dataset_version": "1.0.0",
+  "created_date": "2026-12-19",
+  "language": "en data keys; Vietnamese documentation",
+  "purpose": "MVP historical insight, competition matching and rubric-to-skill mapping seed dataset",
+  "selection_note": "Seven illustrative/high-visibility competitions across student business, entrepreneurship, logistics, innovation, marketing, finance and global social entrepreneurship. This is not an official popularity ranking.",
+  "difficulty_scale": {
+    "1": "Beginner - entry-level participation and basic deliverables",
+    "2": "Intermediate - structured case or functional business challenge",
+    "3": "Intermediate-Advanced - multiple stages, domain/project depth and evaluated presentations",
+    "4": "Advanced - prototype/business validation, specialist rubric or national/global selection",
+    "5": "Expert - substantial specialist research/analysis and multi-level expert evaluation"
+  },
+  "rules": [
+    "Competition difficulty is Hustlyspace's editorial classification, not an official organizer rating.",
+    "Do not mix projects, teams, people, applications, participants or institutions as if they were the same unit.",
+    "Do not compute funnel rates unless numerator and denominator describe the same entity unit, season and geographic scope.",
+    "Every numeric metric must retain source_ids, population definition, scope and quality label.",
+    "A missing rubric weight must be null, not an inferred number.",
+    "Historical entrant-to-final ratios are descriptive historical ratios, not probability of winning for an individual student/team.",
+    "Keep local and global metrics separate.",
+    "For current editions, refresh source and status before showing deadline or open/closed status."
+  ],
+  "competitions": [
+    {
+      "competition_id": "COMP_DBC",
+      "slug": "dbc",
+      "name": "Digital Business Contest (DBC) / Cuộc thi Sinh viên Kinh doanh số",
+      "aliases": [
+        "Digital Business Competition",
+        "Cuộc thi Sinh viên Kinh doanh số"
+      ],
+      "organizer": "VECOM and VecomNet",
+      "official_url": "https://dbc.vecomnet.vn/",
+      "geography_scope": "Vietnam",
+      "domains": [
+        "digital_business",
+        "e_commerce",
+        "digital_marketing",
+        "online_sales"
+      ],
+      "difficulty": {
+        "level": 2,
+        "label": "Intermediate",
+        "official": false,
+        "rationale": "Độ khó nội bộ của Hustlyspace: nhiều bảng thi và vòng tuyển chọn, thiên về ứng dụng/thực chiến kinh doanh số; phù hợp sinh viên đã có kiến thức cơ bản về marketing, thương mại điện tử hoặc business."
+      },
+      "eligibility_summary": "Mùa 2026: đội 2-5 sinh viên đại học, độ tuổi 18-25, cùng một cơ sở đào tạo; cần kiểm tra booklet mùa cụ thể trước khi mở đăng ký.",
+      "team_size": {
+        "min": 2,
+        "max": 5,
+        "season_scope": "2026 rules"
+      },
+      "skill_tags": [
+        "digital_marketing",
+        "e_commerce",
+        "market_research",
+        "business_model",
+        "sales_strategy",
+        "analytics",
+        "presentation"
+      ],
+      "editions": [
+        {
+          "edition_id": "DBC_2022_2025_AGGREGATE",
+          "season": "2022-2025 / cumulative first four seasons",
+          "status": "historical_aggregate",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "cumulative_registered_teams",
+              "value": 1600,
+              "operator": ">",
+              "unit": "teams",
+              "stage": "cumulative_registration",
+              "population": "teams across four seasons 2022-2025",
+              "quality": "organizer_reported_lower_bound",
+              "source_ids": [
+                "SRC_DBC_HISTORY_VECOM"
+              ]
+            },
+            {
+              "key": "cumulative_participants",
+              "value": 8300,
+              "operator": ">",
+              "unit": "students",
+              "stage": "cumulative_registration",
+              "population": "students across four seasons 2022-2025",
+              "quality": "organizer_reported_lower_bound",
+              "source_ids": [
+                "SRC_DBC_HISTORY_VECOM"
+              ]
+            },
+            {
+              "key": "universities_represented",
+              "value": 90,
+              "operator": "=",
+              "unit": "universities",
+              "stage": "cumulative_registration",
+              "population": "universities across four seasons; source wording is nearly 90",
+              "quality": "organizer_reported_approximate",
+              "source_ids": [
+                "SRC_DBC_HISTORY_VECOM"
+              ],
+              "notes": "Source wording: nearly 90; treat 90 as an approximate reference only."
+            },
+            {
+              "key": "business_partners",
+              "value": 40,
+              "operator": ">",
+              "unit": "businesses",
+              "stage": "cumulative_partnerships",
+              "population": "business partners across four seasons",
+              "quality": "organizer_reported_lower_bound",
+              "source_ids": [
+                "SRC_DBC_HISTORY_VECOM"
+              ]
+            }
+          ],
+          "rounds": [],
+          "source_ids": [
+            "SRC_DBC_HISTORY_VECOM"
+          ],
+          "data_quality_flags": [
+            "Cumulative aggregate across four seasons; do not use as a single-season applicant count or derive season-by-season growth."
+          ]
+        },
+        {
+          "edition_id": "DBC_2025",
+          "season": "2025",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 546,
+              "unit": "teams",
+              "stage": "registration",
+              "population": "all registered teams",
+              "quality": "verified_primary",
+              "source_ids": [
+                "SRC_DBC_2025_VECOM"
+              ]
+            },
+            {
+              "key": "participating_universities",
+              "value": 85,
+              "unit": "universities",
+              "stage": "registration",
+              "population": "universities represented",
+              "quality": "verified_primary",
+              "source_ids": [
+                "SRC_DBC_2025_VECOM"
+              ]
+            },
+            {
+              "key": "semifinal_teams",
+              "value": 24,
+              "unit": "teams",
+              "stage": "semifinal",
+              "population": "teams selected for semifinal",
+              "quality": "verified_primary",
+              "source_ids": [
+                "SRC_DBC_2025_VECOM"
+              ]
+            },
+            {
+              "key": "finalist_teams",
+              "value": 9,
+              "unit": "teams",
+              "stage": "final",
+              "population": "top 9 teams across 3 tracks",
+              "quality": "verified_primary",
+              "source_ids": [
+                "SRC_DBC_2025_VECOM"
+              ]
+            },
+            {
+              "key": "semifinal_rate",
+              "value": 4.4,
+              "unit": "percent",
+              "stage": "semifinal",
+              "population": "semifinal teams / registered teams",
+              "quality": "derived_same_unit",
+              "derived": true,
+              "formula": "24 / 546 * 100",
+              "source_ids": [
+                "SRC_DBC_2025_VECOM"
+              ]
+            },
+            {
+              "key": "finalist_rate",
+              "value": 1.65,
+              "unit": "percent",
+              "stage": "final",
+              "population": "finalist teams / registered teams",
+              "quality": "derived_same_unit",
+              "derived": true,
+              "formula": "9 / 546 * 100",
+              "source_ids": [
+                "SRC_DBC_2025_VECOM"
+              ]
+            }
+          ],
+          "rounds": [
+            "Preliminary screening",
+            "Qualifying round",
+            "Semifinal",
+            "Grand final"
+          ],
+          "tracks": [
+            "Online Sales",
+            "Digital Marketing",
+            "Digital Business Ideas"
+          ],
+          "rubric": [
+            {
+              "criterion": "Applied digital business execution",
+              "weight": null,
+              "max_points": null,
+              "official_numeric": false,
+              "note": "No official public point weights captured in this data pass."
+            }
+          ],
+          "source_ids": [
+            "SRC_DBC_2025_VECOM"
+          ]
+        },
+        {
+          "edition_id": "DBC_2026",
+          "season": "2026",
+          "status": "in_progress_or_results_pending_verification",
+          "scope": "Vietnam",
+          "metrics": [],
+          "rounds": [
+            "Registration",
+            "Preliminary round",
+            "Qualifying round",
+            "Semifinal",
+            "Final"
+          ],
+          "tracks": [
+            "Online Sales",
+            "Digital Marketing",
+            "Digital Business Ideas"
+          ],
+          "team_size": {
+            "min": 2,
+            "max": 5
+          },
+          "eligibility_age": {
+            "min": 18,
+            "max": 25
+          },
+          "source_ids": [
+            "SRC_DBC_2026_VECOM"
+          ]
+        }
+      ]
+    },
+    {
+      "competition_id": "COMP_SVSTARTUP",
+      "slug": "sv_startup",
+      "name": "SV_STARTUP – Học sinh, sinh viên với ý tưởng khởi nghiệp",
+      "aliases": [
+        "SV.Startup",
+        "National Student Startup Idea Competition"
+      ],
+      "organizer": "Ministry of Education and Training and national partners",
+      "official_url": "https://vp2moet.edu.vn/7919-2/",
+      "geography_scope": "Vietnam",
+      "domains": [
+        "entrepreneurship",
+        "innovation",
+        "business_model",
+        "social_impact",
+        "technology"
+      ],
+      "difficulty": {
+        "level": 3,
+        "label": "Intermediate–Advanced",
+        "official": false,
+        "rationale": "Yêu cầu phát triển dự án, tính khả thi, đổi mới, mô hình kinh doanh, nguồn lực và năng lực triển khai; các mùa gần đây nhấn mạnh sản phẩm mẫu và kiểm chứng thực tế."
+      },
+      "eligibility_summary": "Competition includes multiple education cohorts (school, vocational and higher education); filter participant_segment=university_student for student matching.",
+      "team_size": {
+        "min": null,
+        "max": null,
+        "note": "Not captured from sources in this pass; obtain season-specific regulations."
+      },
+      "skill_tags": [
+        "entrepreneurship",
+        "problem_validation",
+        "market_research",
+        "business_model",
+        "prototyping",
+        "financial_planning",
+        "pitching",
+        "team_execution"
+      ],
+      "editions": [
+        {
+          "edition_id": "SVS_2025_SEASON_VII",
+          "season": "2025 / Season VII",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "submitted_projects",
+              "value": 775,
+              "unit": "projects",
+              "stage": "submission",
+              "population": "all submitted projects across eligible education cohorts",
+              "quality": "corroborated",
+              "source_ids": [
+                "SRC_SV_2025_MOET_PORTAL",
+                "SRC_SV_2025_NHANDAN"
+              ]
+            },
+            {
+              "key": "finalist_projects",
+              "value": 125,
+              "unit": "projects",
+              "stage": "final",
+              "population": "projects selected for national final",
+              "quality": "corroborated",
+              "source_ids": [
+                "SRC_SV_2025_MOET_PORTAL",
+                "SRC_SV_2025_NHANDAN"
+              ]
+            },
+            {
+              "key": "finalist_rate",
+              "value": 16.13,
+              "unit": "percent",
+              "stage": "final",
+              "population": "finalist projects / submitted projects",
+              "quality": "derived_same_unit",
+              "derived": true,
+              "formula": "125 / 775 * 100",
+              "source_ids": [
+                "SRC_SV_2025_MOET_PORTAL",
+                "SRC_SV_2025_NHANDAN"
+              ]
+            }
+          ],
+          "rounds": [
+            "Preliminary screening",
+            "Semifinal",
+            "National final"
+          ],
+          "rubric": [],
+          "source_ids": [
+            "SRC_SV_2025_MOET_PORTAL",
+            "SRC_SV_2025_NHANDAN"
+          ]
+        },
+        {
+          "edition_id": "SVS_2026_SEASON_VIII",
+          "season": "2026 / Season VIII",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "submitted_projects",
+              "value": 880,
+              "unit": "projects",
+              "stage": "submission",
+              "population": "all submitted projects across eligible education cohorts",
+              "quality": "reported_media_based_on_officials",
+              "source_ids": [
+                "SRC_SV_2026_DDDN"
+              ]
+            },
+            {
+              "key": "finalist_projects",
+              "value": 135,
+              "unit": "projects",
+              "stage": "final",
+              "population": "projects selected for national final",
+              "quality": "reported_media_based_on_officials",
+              "source_ids": [
+                "SRC_SV_2026_DDDN"
+              ]
+            },
+            {
+              "key": "finalist_rate",
+              "value": 15.34,
+              "unit": "percent",
+              "stage": "final",
+              "population": "finalist projects / submitted projects",
+              "quality": "derived_same_unit",
+              "derived": true,
+              "formula": "135 / 880 * 100",
+              "source_ids": [
+                "SRC_SV_2026_DDDN"
+              ]
+            }
+          ],
+          "rounds": [
+            "Preliminary screening",
+            "Semifinal",
+            "National final"
+          ],
+          "rubric": [
+            {
+              "stage": "semifinal",
+              "criterion": "Necessity and application",
+              "max_points": 20,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "semifinal",
+              "criterion": "Feasibility and development potential",
+              "max_points": 30,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "semifinal",
+              "criterion": "Novelty and innovation",
+              "max_points": 30,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "semifinal",
+              "criterion": "Presentation and evidence",
+              "max_points": 10,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "semifinal",
+              "criterion": "Team capacity and spirit",
+              "max_points": 10,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "final",
+              "criterion": "Necessity / real-world application",
+              "max_points": 20,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "final",
+              "criterion": "Feasibility",
+              "max_points": 10,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "final",
+              "criterion": "Novelty and innovation",
+              "max_points": 15,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "final",
+              "criterion": "Business model and market development",
+              "max_points": 10,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "final",
+              "criterion": "Project potential",
+              "max_points": 10,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "final",
+              "criterion": "Resource mobilization",
+              "max_points": 10,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "final",
+              "criterion": "Communication and marketing",
+              "max_points": 10,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            },
+            {
+              "stage": "final",
+              "criterion": "Implementation capability",
+              "max_points": 15,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_SV_RUBRIC_QD3344"
+              ]
+            }
+          ],
+          "source_ids": [
+            "SRC_SV_2026_DDDN",
+            "SRC_SV_RUBRIC_QD3344"
+          ]
+        }
+      ]
+    },
+    {
+      "competition_id": "COMP_VYLT",
+      "slug": "vylt",
+      "name": "Vietnam Young Logistics Talents (VYLT)",
+      "aliases": [
+        "Cuộc thi Tài năng trẻ Logistics Việt Nam",
+        "VNYLT"
+      ],
+      "organizer": "VALOMA and Import-Export Department, Ministry of Industry and Trade",
+      "official_url": "https://valoma.vn/",
+      "geography_scope": "Vietnam",
+      "domains": [
+        "logistics",
+        "supply_chain",
+        "operations",
+        "transportation",
+        "sustainability"
+      ],
+      "difficulty": {
+        "level": 3,
+        "label": "Intermediate–Advanced",
+        "official": false,
+        "rationale": "Competition chuyên môn ngành, có vòng tuyển trường, bán kết theo vùng và chung kết toàn quốc; deliverable gắn bài toán logistics, báo cáo dự án, trình bày và phản biện."
+      },
+      "eligibility_summary": "Mùa 2025: mỗi đội 4 sinh viên tại cơ sở đào tạo Việt Nam, dưới 23 tuổi tại ngày chung kết. Mỗi mùa cần kiểm tra thể lệ mới.",
+      "team_size": {
+        "min": 4,
+        "max": 4,
+        "season_scope": "2025"
+      },
+      "skill_tags": [
+        "logistics",
+        "supply_chain",
+        "operations_research",
+        "process_improvement",
+        "data_analysis",
+        "problem_solving",
+        "presentation",
+        "teamwork"
+      ],
+      "editions": [
+        {
+          "edition_id": "VYLT_2018",
+          "season": "2018",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 349,
+              "unit": "teams",
+              "stage": "registration",
+              "population": "teams",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participating_institutions",
+              "value": 28,
+              "unit": "institutions",
+              "stage": "registration",
+              "population": "schools and training institutions",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participants",
+              "value": 995,
+              "unit": "students",
+              "stage": "registration",
+              "population": "students",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            }
+          ],
+          "source_ids": [
+            "SRC_VYLT_HISTORY_VALOMA"
+          ]
+        },
+        {
+          "edition_id": "VYLT_2019",
+          "season": "2019",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 395,
+              "unit": "teams",
+              "stage": "registration",
+              "population": "teams",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participating_institutions",
+              "value": 40,
+              "unit": "institutions",
+              "stage": "registration",
+              "population": "schools and training institutions",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            }
+          ],
+          "source_ids": [
+            "SRC_VYLT_HISTORY_VALOMA"
+          ]
+        },
+        {
+          "edition_id": "VYLT_2020",
+          "season": "2020",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 495,
+              "unit": "teams",
+              "stage": "registration",
+              "population": "teams",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participating_institutions",
+              "value": 48,
+              "unit": "institutions",
+              "stage": "registration",
+              "population": "schools and training institutions",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participants",
+              "value": 1980,
+              "unit": "students",
+              "stage": "registration",
+              "population": "students",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            }
+          ],
+          "source_ids": [
+            "SRC_VYLT_HISTORY_VALOMA"
+          ]
+        },
+        {
+          "edition_id": "VYLT_2021",
+          "season": "2021",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 547,
+              "unit": "teams",
+              "stage": "registration",
+              "population": "teams",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participating_institutions",
+              "value": 50,
+              "unit": "institutions",
+              "stage": "registration",
+              "population": "schools and training institutions",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            }
+          ],
+          "source_ids": [
+            "SRC_VYLT_HISTORY_VALOMA"
+          ]
+        },
+        {
+          "edition_id": "VYLT_2022",
+          "season": "2022",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 606,
+              "unit": "teams",
+              "stage": "registration",
+              "population": "teams",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participating_institutions",
+              "value": 66,
+              "unit": "institutions",
+              "stage": "registration",
+              "population": "schools and training institutions",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            }
+          ],
+          "source_ids": [
+            "SRC_VYLT_HISTORY_VALOMA"
+          ]
+        },
+        {
+          "edition_id": "VYLT_2023",
+          "season": "2023",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 755,
+              "unit": "teams",
+              "stage": "registration",
+              "population": "teams",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participating_institutions",
+              "value": 60,
+              "unit": "institutions",
+              "stage": "registration",
+              "population": "schools and training institutions",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            }
+          ],
+          "source_ids": [
+            "SRC_VYLT_HISTORY_VALOMA"
+          ]
+        },
+        {
+          "edition_id": "VYLT_2024",
+          "season": "2024",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 524,
+              "unit": "teams",
+              "stage": "registration",
+              "population": "teams",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participating_institutions",
+              "value": 26,
+              "unit": "institutions",
+              "stage": "registration",
+              "population": "schools and training institutions",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            },
+            {
+              "key": "participants",
+              "value": 2096,
+              "unit": "students",
+              "stage": "registration",
+              "population": "students",
+              "quality": "organizer_series",
+              "source_ids": [
+                "SRC_VYLT_HISTORY_VALOMA"
+              ]
+            }
+          ],
+          "source_ids": [
+            "SRC_VYLT_HISTORY_VALOMA"
+          ]
+        },
+        {
+          "edition_id": "VYLT_2026",
+          "season": "2026",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "registered_teams",
+              "value": 506,
+              "unit": "teams",
+              "stage": "university_selection",
+              "population": "teams in university selection stage",
+              "quality": "verified_government_portal",
+              "source_ids": [
+                "SRC_VYLT_2026_MOIT"
+              ]
+            },
+            {
+              "key": "participants",
+              "value": 2024,
+              "unit": "students",
+              "stage": "university_selection",
+              "population": "candidates in university selection stage",
+              "quality": "verified_government_portal",
+              "source_ids": [
+                "SRC_VYLT_2026_MOIT"
+              ]
+            },
+            {
+              "key": "semifinal_teams_reported_final_recap",
+              "value": 55,
+              "unit": "teams",
+              "stage": "semifinal",
+              "population": "teams participating in semifinal",
+              "quality": "conflict_reported",
+              "source_ids": [
+                "SRC_VYLT_2026_MOIT"
+              ]
+            },
+            {
+              "key": "semifinal_teams_reported_announcement",
+              "value": 54,
+              "unit": "teams",
+              "stage": "semifinal",
+              "population": "teams announced for semifinal",
+              "quality": "conflict_reported",
+              "source_ids": [
+                "SRC_VYLT_2026_SEMI_VALOMA"
+              ]
+            },
+            {
+              "key": "national_finalist_teams",
+              "value": 12,
+              "unit": "teams",
+              "stage": "national_final",
+              "population": "teams at national final",
+              "quality": "verified_government_portal",
+              "source_ids": [
+                "SRC_VYLT_2026_MOIT"
+              ]
+            },
+            {
+              "key": "national_final_rate",
+              "value": 2.37,
+              "unit": "percent",
+              "stage": "national_final",
+              "population": "national finalists / teams in university selection stage",
+              "quality": "derived_same_unit",
+              "derived": true,
+              "formula": "12 / 506 * 100",
+              "source_ids": [
+                "SRC_VYLT_2026_MOIT"
+              ]
+            }
+          ],
+          "rounds": [
+            "University selection",
+            "Regional semifinal",
+            "National final"
+          ],
+          "rubric": [
+            {
+              "criterion": "Problem and root-cause analysis",
+              "max_points": null,
+              "official_numeric": false
+            },
+            {
+              "criterion": "Evidence reliability",
+              "max_points": null,
+              "official_numeric": false
+            },
+            {
+              "criterion": "Scientific, feasible and creative solution",
+              "max_points": null,
+              "official_numeric": false
+            },
+            {
+              "criterion": "Presentation, technology application and teamwork",
+              "max_points": null,
+              "official_numeric": false
+            }
+          ],
+          "data_quality_flags": [
+            "Semifinal count conflict: final recap says 55, earlier announcement says 54; do not derive semifinal rate."
+          ],
+          "source_ids": [
+            "SRC_VYLT_2026_MOIT",
+            "SRC_VYLT_2026_SEMI_VALOMA"
+          ]
+        }
+      ]
+    },
+    {
+      "competition_id": "COMP_BKI",
+      "slug": "bki",
+      "name": "Bach Khoa Innovation (BKI)",
+      "aliases": [
+        "BKI",
+        "Bach Khoa Innovation 2025"
+      ],
+      "organizer": "Ho Chi Minh City University of Technology (HCMUT)",
+      "official_url": "https://bk-innovation.hcmut.edu.vn/",
+      "geography_scope": "Vietnam",
+      "domains": [
+        "innovation",
+        "technology",
+        "engineering",
+        "startup",
+        "product_development"
+      ],
+      "difficulty": {
+        "level": 4,
+        "label": "Advanced",
+        "official": false,
+        "rationale": "Tính chất đổi mới sáng tạo và startup/product development đòi hỏi problem-solution fit, prototype, market feasibility, business model, năng lực đội và thuyết trình; có nhiều phân khúc tham gia."
+      },
+      "eligibility_summary": "BKI 2025 có các phân khúc riêng: university students, high school students, startups, university-industry collaboration. Sinh viên cần lọc đúng category.",
+      "team_size": {
+        "min": null,
+        "max": null,
+        "note": "Not captured in this pass; verify current edition rules."
+      },
+      "skill_tags": [
+        "product_design",
+        "prototyping",
+        "engineering",
+        "innovation",
+        "market_validation",
+        "business_model",
+        "pitching",
+        "team_execution"
+      ],
+      "editions": [
+        {
+          "edition_id": "BKI_2025",
+          "season": "2025 / Season VIII",
+          "status": "completed",
+          "scope": "Vietnam and international participation",
+          "metrics": [
+            {
+              "key": "registered_projects",
+              "value": 189,
+              "unit": "projects",
+              "stage": "registration",
+              "population": "projects registered across four categories",
+              "quality": "verified_host_university",
+              "source_ids": [
+                "SRC_BKI_2025_HCMUT"
+              ]
+            },
+            {
+              "key": "grand_finalists",
+              "value": 50,
+              "unit": "teams",
+              "stage": "grand_final",
+              "population": "teams across four competition categories",
+              "quality": "verified_host_university",
+              "source_ids": [
+                "SRC_BKI_2025_HCMUT"
+              ]
+            },
+            {
+              "key": "cumulative_projects_since_2018",
+              "value": 646,
+              "unit": "projects",
+              "stage": "historical_aggregate",
+              "population": "projects across eight seasons",
+              "quality": "verified_host_university",
+              "source_ids": [
+                "SRC_BKI_2025_HCMUT"
+              ]
+            }
+          ],
+          "rounds": [
+            "Registration / project selection",
+            "Grand Final"
+          ],
+          "categories": [
+            "University Student",
+            "High School Student",
+            "Start-up",
+            "University-Industry Collaboration"
+          ],
+          "rubric": [
+            {
+              "criterion": "Problem-solution fit",
+              "max_points": null,
+              "official_numeric": false
+            },
+            {
+              "criterion": "Innovation",
+              "max_points": null,
+              "official_numeric": false
+            },
+            {
+              "criterion": "Market feasibility",
+              "max_points": null,
+              "official_numeric": false
+            },
+            {
+              "criterion": "Business model",
+              "max_points": null,
+              "official_numeric": false
+            },
+            {
+              "criterion": "Prototype quality",
+              "max_points": null,
+              "official_numeric": false
+            },
+            {
+              "criterion": "Team capacity and presentation",
+              "max_points": null,
+              "official_numeric": false
+            }
+          ],
+          "data_quality_flags": [
+            "Do not calculate progression rate by dividing 50 finalist teams by 189 registered projects: source uses different entity units."
+          ],
+          "source_ids": [
+            "SRC_BKI_2025_HCMUT"
+          ]
+        }
+      ]
+    },
+    {
+      "competition_id": "COMP_BRANDSTORM",
+      "slug": "brandstorm",
+      "name": "L'Oréal Brandstorm",
+      "aliases": [
+        "Brandstorm Vietnam",
+        "L'Oreal Brandstorm"
+      ],
+      "organizer": "L'Oréal",
+      "official_url": "https://brandstorm.loreal.com/en",
+      "geography_scope": "Multi-country / Vietnam national selection",
+      "domains": [
+        "marketing",
+        "brand_strategy",
+        "innovation",
+        "product_development",
+        "consumer_insight"
+      ],
+      "difficulty": {
+        "level": 4,
+        "label": "Advanced",
+        "official": false,
+        "rationale": "Đòi hỏi consumer insight, sáng tạo sản phẩm/dịch vụ, tính bền vững, khả năng thực thi và mở rộng, cùng năng lực phối hợp nhóm và pitch bằng deliverables giới hạn."
+      },
+      "eligibility_summary": "Global rules 2025/26: participants aged 18-30; team of three; open to all fields/study levels subject to local country eligibility rules.",
+      "team_size": {
+        "min": 3,
+        "max": 3,
+        "season_scope": "2025/26 global rules"
+      },
+      "skill_tags": [
+        "consumer_insight",
+        "brand_strategy",
+        "marketing",
+        "product_innovation",
+        "sustainability",
+        "business_feasibility",
+        "scalability",
+        "pitching",
+        "teamwork"
+      ],
+      "editions": [
+        {
+          "edition_id": "BRANDSTORM_VN_2025",
+          "season": "2025 / Vietnam National Final",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "applications_reported",
+              "value": 6000,
+              "operator": ">",
+              "unit": "applications",
+              "stage": "registration",
+              "population": "individual applications / youth applications (media wording)",
+              "quality": "media_reported_lower_bound",
+              "source_ids": [
+                "SRC_BRANDSTORM_VN_2025_THANHNIEN"
+              ]
+            },
+            {
+              "key": "national_finalist_teams",
+              "value": 5,
+              "unit": "teams",
+              "stage": "national_final",
+              "population": "top five teams at Vietnam national final",
+              "quality": "organizer_confirmed",
+              "source_ids": [
+                "SRC_BRANDSTORM_VN_2025_LOREAL"
+              ]
+            },
+            {
+              "key": "national_final_participants",
+              "value": 15,
+              "unit": "people",
+              "stage": "national_final",
+              "population": "contestants from five universities",
+              "quality": "media_reported",
+              "source_ids": [
+                "SRC_BRANDSTORM_VN_2025_THANHNIEN"
+              ]
+            },
+            {
+              "key": "participating_universities_at_final",
+              "value": 5,
+              "unit": "universities",
+              "stage": "national_final",
+              "population": "universities represented in final",
+              "quality": "media_reported",
+              "source_ids": [
+                "SRC_BRANDSTORM_VN_2025_THANHNIEN"
+              ]
+            }
+          ],
+          "rounds": [
+            "Registration and team formation",
+            "Case submission",
+            "Local selection",
+            "Vietnam national final",
+            "International final"
+          ],
+          "outcomes": [
+            {
+              "rank": 1,
+              "team": "L'OVATION",
+              "institution": "RMIT University Vietnam",
+              "source_ids": [
+                "SRC_BRANDSTORM_VN_2025_LOREAL"
+              ]
+            }
+          ],
+          "rubric": [
+            {
+              "stage": "global_2025_26",
+              "criterion": "Innovative",
+              "max_points": 5,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_BRANDSTORM_RULES_2026"
+              ]
+            },
+            {
+              "stage": "global_2025_26",
+              "criterion": "Sustainable",
+              "max_points": 5,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_BRANDSTORM_RULES_2026"
+              ]
+            },
+            {
+              "stage": "global_2025_26",
+              "criterion": "Inclusive",
+              "max_points": 5,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_BRANDSTORM_RULES_2026"
+              ]
+            },
+            {
+              "stage": "global_2025_26",
+              "criterion": "Feasible",
+              "max_points": 5,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_BRANDSTORM_RULES_2026"
+              ]
+            },
+            {
+              "stage": "global_2025_26",
+              "criterion": "Scalable",
+              "max_points": 5,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_BRANDSTORM_RULES_2026"
+              ]
+            },
+            {
+              "stage": "global_2025_26",
+              "criterion": "Team criteria (ambition, resilience, judgment, empathy, learning agility)",
+              "max_points": 25,
+              "official_numeric": true,
+              "note": "Separate team assessment; business and team evaluations carry equal weight per rules.",
+              "source_ids": [
+                "SRC_BRANDSTORM_RULES_2026"
+              ]
+            }
+          ],
+          "data_quality_flags": [
+            ">6,000 local applications is reported as applications, not necessarily unique teams; cannot divide by 5 finalist teams to show acceptance rate.",
+            "Rubric source applies to global 2025/26 rules; do not assume identical scorecard for every past local edition."
+          ],
+          "source_ids": [
+            "SRC_BRANDSTORM_VN_2025_LOREAL",
+            "SRC_BRANDSTORM_VN_2025_THANHNIEN",
+            "SRC_BRANDSTORM_RULES_2026"
+          ]
+        }
+      ]
+    },
+    {
+      "competition_id": "COMP_CFA_RC",
+      "slug": "cfa_research_challenge",
+      "name": "CFA Institute Research Challenge",
+      "aliases": [
+        "CFA Research Challenge",
+        "Research Challenge Vietnam"
+      ],
+      "organizer": "CFA Institute and local CFA Society / Vietnam Community of Investment Professionals",
+      "official_url": "https://www.cfainstitute.org/insights/events/research-challenge",
+      "geography_scope": "Global with national competition in Vietnam",
+      "domains": [
+        "finance",
+        "equity_research",
+        "valuation",
+        "financial_analysis",
+        "investment"
+      ],
+      "difficulty": {
+        "level": 5,
+        "label": "Expert",
+        "official": false,
+        "rationale": "Đòi hỏi năng lực nghiên cứu doanh nghiệp, phân tích ngành, định giá, mô hình tài chính, ethics, viết equity research report và bảo vệ investment recommendation trước chuyên gia."
+      },
+      "eligibility_summary": "Full-time students at participating universities; local rules apply. Global teams generally contain 3-5 undergraduate/graduate students.",
+      "team_size": {
+        "min": 3,
+        "max": 5,
+        "season_scope": "global format",
+        "source_ids": [
+          "SRC_CFA_FORMAT_TEAM_SIZE"
+        ]
+      },
+      "skill_tags": [
+        "financial_modeling",
+        "equity_valuation",
+        "financial_analysis",
+        "industry_research",
+        "report_writing",
+        "investment_thesis",
+        "ethics",
+        "presentation"
+      ],
+      "editions": [
+        {
+          "edition_id": "CFA_VN_2025_26",
+          "season": "2025/26 Vietnam",
+          "status": "completed",
+          "scope": "Vietnam",
+          "metrics": [
+            {
+              "key": "national_competition_teams",
+              "value": 28,
+              "unit": "teams",
+              "stage": "national_competition",
+              "population": "teams participating nationwide",
+              "quality": "reported_event_organizer_statement",
+              "source_ids": [
+                "SRC_CFA_VN_2025_26_FILI"
+              ]
+            },
+            {
+              "key": "national_finalist_teams",
+              "value": 4,
+              "unit": "teams",
+              "stage": "national_final",
+              "population": "teams presenting at national final",
+              "quality": "reported_event_report",
+              "source_ids": [
+                "SRC_CFA_VN_2025_26_FILI"
+              ]
+            },
+            {
+              "key": "national_finalist_rate",
+              "value": 14.29,
+              "unit": "percent",
+              "stage": "national_final",
+              "population": "national finalist teams / national competition teams",
+              "quality": "derived_same_unit",
+              "derived": true,
+              "formula": "4 / 28 * 100",
+              "source_ids": [
+                "SRC_CFA_VN_2025_26_FILI"
+              ]
+            },
+            {
+              "key": "teams_advanced_to_subregional",
+              "value": 2,
+              "unit": "teams",
+              "stage": "subregional",
+              "population": "champion and runner-up representing Vietnam",
+              "quality": "corroborated",
+              "source_ids": [
+                "SRC_CFA_VN_2025_26_FILI",
+                "SRC_CFA_VN_2025_26_PVI"
+              ]
+            },
+            {
+              "key": "advanced_rate_from_national_field",
+              "value": 7.14,
+              "unit": "percent",
+              "stage": "subregional",
+              "population": "teams advancing / national competition teams",
+              "quality": "derived_same_unit",
+              "derived": true,
+              "formula": "2 / 28 * 100",
+              "source_ids": [
+                "SRC_CFA_VN_2025_26_FILI"
+              ]
+            }
+          ],
+          "rounds": [
+            "University team / local competition",
+            "National final",
+            "Subregional",
+            "Regional",
+            "Global final"
+          ],
+          "outcomes": [
+            {
+              "rank": 1,
+              "team": "Foreign Trade University – Ho Chi Minh City Campus II",
+              "award": "Champion",
+              "source_ids": [
+                "SRC_CFA_VN_2025_26_FILI",
+                "SRC_CFA_VN_2025_26_PVI"
+              ]
+            },
+            {
+              "rank": 2,
+              "team": "VinUniversity",
+              "award": "Runner-up",
+              "source_ids": [
+                "SRC_CFA_VN_2025_26_FILI",
+                "SRC_CFA_VN_2025_26_PVI"
+              ]
+            }
+          ],
+          "rubric": [
+            {
+              "stage": "written_report",
+              "criterion": "Business Description",
+              "max_points": 5,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_CFA_REPORT_GUIDELINES"
+              ]
+            },
+            {
+              "stage": "written_report",
+              "criterion": "Industry Overview & Competitive Positioning",
+              "max_points": 10,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_CFA_REPORT_GUIDELINES"
+              ]
+            },
+            {
+              "stage": "written_report",
+              "criterion": "Investment Summary",
+              "max_points": 15,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_CFA_REPORT_GUIDELINES"
+              ]
+            },
+            {
+              "stage": "written_report",
+              "criterion": "Valuation",
+              "max_points": 20,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_CFA_REPORT_GUIDELINES"
+              ]
+            },
+            {
+              "stage": "written_report",
+              "criterion": "Financial Analysis",
+              "max_points": 20,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_CFA_REPORT_GUIDELINES"
+              ]
+            },
+            {
+              "stage": "written_report",
+              "criterion": "Investment Risks",
+              "max_points": 15,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_CFA_REPORT_GUIDELINES"
+              ]
+            },
+            {
+              "stage": "written_report",
+              "criterion": "Environmental, Social and Governance",
+              "max_points": 15,
+              "official_numeric": true,
+              "source_ids": [
+                "SRC_CFA_REPORT_GUIDELINES"
+              ]
+            }
+          ],
+          "prep_effort_reference": {
+            "research_and_report_hours_range": [
+              100,
+              150
+            ],
+            "presentation_practice_hours_min": 30,
+            "source_ids": [
+              "SRC_CFA_STUDENTS"
+            ],
+            "note": "CFA Institute states this is what the majority of local participants indicated; not a mandatory rule."
+          },
+          "source_ids": [
+            "SRC_CFA_VN_2025_26_FILI",
+            "SRC_CFA_VN_2025_26_PVI",
+            "SRC_CFA_REPORT_GUIDELINES",
+            "SRC_CFA_STUDENTS"
+          ]
+        },
+        {
+          "edition_id": "CFA_GLOBAL_2024_25",
+          "season": "2024/25 Global (2025 participation recap)",
+          "status": "completed",
+          "scope": "Global",
+          "metrics": [
+            {
+              "key": "participants",
+              "value": 7000,
+              "operator": ">",
+              "unit": "students",
+              "stage": "global_competition",
+              "population": "global students",
+              "quality": "official_factsheet_lower_bound",
+              "source_ids": [
+                "SRC_CFA_GLOBAL_FACTSHEET_2026"
+              ]
+            },
+            {
+              "key": "participating_universities",
+              "value": 1100,
+              "operator": ">",
+              "unit": "universities",
+              "stage": "global_competition",
+              "population": "universities worldwide",
+              "quality": "official_factsheet_lower_bound",
+              "source_ids": [
+                "SRC_CFA_GLOBAL_FACTSHEET_2026"
+              ]
+            },
+            {
+              "key": "local_challenges",
+              "value": 120,
+              "unit": "competitions",
+              "stage": "local_competition",
+              "population": "local competitions worldwide",
+              "quality": "official_factsheet",
+              "source_ids": [
+                "SRC_CFA_GLOBAL_FACTSHEET_2026"
+              ]
+            },
+            {
+              "key": "participating_countries",
+              "value": 100,
+              "operator": "=",
+              "unit": "countries",
+              "stage": "global_competition",
+              "population": "countries worldwide; source wording nearly 100",
+              "quality": "official_factsheet_approximate",
+              "source_ids": [
+                "SRC_CFA_GLOBAL_FACTSHEET_2026"
+              ],
+              "notes": "Source wording: nearly 100; numeric field is an approximate reference, not an exact count."
+            }
+          ],
+          "source_ids": [
+            "SRC_CFA_STUDENTS"
+          ]
+        }
+      ],
+      "source_ids": [
+        "SRC_CFA_FORMAT_TEAM_SIZE",
+        "SRC_CFA_GLOBAL_FACTSHEET_2026"
+      ]
+    },
+    {
+      "competition_id": "COMP_HULT",
+      "slug": "hult_prize",
+      "name": "EF Hult Prize",
+      "aliases": [
+        "Hult Prize",
+        "Hult Prize Challenge"
+      ],
+      "organizer": "Hult Prize Foundation",
+      "official_url": "https://www.hultprize.org/",
+      "geography_scope": "Global; local campus/national pathways vary",
+      "domains": [
+        "social_entrepreneurship",
+        "sustainability",
+        "impact_innovation",
+        "startup"
+      ],
+      "difficulty": {
+        "level": 4,
+        "label": "Advanced",
+        "official": false,
+        "rationale": "Chặng đường nhiều giai đoạn trong một chu kỳ September-to-September; phải phát triển startup for-profit gắn SDG, chứng minh mô hình kinh doanh, product-market fit, traction và khả năng scale."
+      },
+      "eligibility_summary": "Global rules: team 2-4 students, at least 18, enrolled in a degree-granting program; for-profit venture aligned with at least one UN SDG.",
+      "team_size": {
+        "min": 2,
+        "max": 4,
+        "season_scope": "global rules"
+      },
+      "skill_tags": [
+        "social_impact",
+        "sdg_alignment",
+        "entrepreneurship",
+        "design_thinking",
+        "business_model",
+        "customer_validation",
+        "go_to_market",
+        "traction",
+        "scalability",
+        "pitching"
+      ],
+      "editions": [
+        {
+          "edition_id": "HULT_GLOBAL_UNDATED",
+          "season": "Current global qualifier reference (season year not specified on source page)",
+          "status": "reference_only",
+          "scope": "Global",
+          "metrics": [
+            {
+              "key": "teams_at_qualifiers",
+              "value": 15000,
+              "unit": "teams",
+              "stage": "qualifiers",
+              "population": "global teams at qualifier stage as displayed on Hult official website",
+              "quality": "official_webpage_undated",
+              "source_ids": [
+                "SRC_HULT_QUALIFIERS"
+              ]
+            }
+          ],
+          "rounds": [
+            "Qualifiers",
+            "Nationals",
+            "Digital Incubator",
+            "Global Accelerator",
+            "Global Finals"
+          ],
+          "rubric": [
+            {
+              "stage": "all_stages",
+              "criterion": "Team",
+              "max_points": null,
+              "official_numeric": false,
+              "source_ids": [
+                "SRC_HULT_CRITERIA"
+              ]
+            },
+            {
+              "stage": "all_stages",
+              "criterion": "Idea",
+              "max_points": null,
+              "official_numeric": false,
+              "source_ids": [
+                "SRC_HULT_CRITERIA"
+              ]
+            },
+            {
+              "stage": "all_stages",
+              "criterion": "Impact / SDG alignment",
+              "max_points": null,
+              "official_numeric": false,
+              "source_ids": [
+                "SRC_HULT_CRITERIA"
+              ]
+            },
+            {
+              "stage": "all_stages",
+              "criterion": "Business viability",
+              "max_points": null,
+              "official_numeric": false,
+              "source_ids": [
+                "SRC_HULT_CRITERIA"
+              ]
+            },
+            {
+              "stage": "nationals",
+              "criterion": "Product-market fit and go-to-market strategy",
+              "max_points": null,
+              "official_numeric": false,
+              "source_ids": [
+                "SRC_HULT_CRITERIA"
+              ]
+            },
+            {
+              "stage": "incubator",
+              "criterion": "Traction",
+              "max_points": null,
+              "official_numeric": false,
+              "source_ids": [
+                "SRC_HULT_CRITERIA"
+              ]
+            },
+            {
+              "stage": "finals",
+              "criterion": "Scaling",
+              "max_points": null,
+              "official_numeric": false,
+              "source_ids": [
+                "SRC_HULT_CRITERIA"
+              ]
+            }
+          ],
+          "data_quality_flags": [
+            "15,000 teams is global and season-year is not explicit on the page. Do not display it as Vietnam demand or as a confirmed 2026 annual total."
+          ],
+          "source_ids": [
+            "SRC_HULT_HOW",
+            "SRC_HULT_CRITERIA",
+            "SRC_HULT_QUALIFIERS"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC_DBC_2025_VECOM",
+      "competition": "dbc",
+      "publisher": "VECOM",
+      "title": "Gala chung kết Cuộc thi Sinh viên Kinh doanh số 2025",
+      "url": "https://vecom.vn/gala-chung-ket-cuoc-thi-sinh-vien-kinh-doanh-so-2025",
+      "published_at": "2025-12-24",
+      "source_type": "organizer_report",
+      "authority": "organizer_association",
+      "claims": [
+        "546 registered teams from 85 universities",
+        "24 teams advanced to semifinal",
+        "top 9 teams competed at final",
+        "three tracks: online sales, digital marketing, digital business ideas"
+      ],
+      "notes": "Primary source for 2025 entrant and stage counts."
+    },
+    {
+      "source_id": "SRC_DBC_2026_VECOM",
+      "competition": "dbc",
+      "publisher": "VECOM",
+      "title": "Chính thức mở đơn đăng ký Cuộc thi Sinh viên Kinh doanh số 2026",
+      "url": "https://vecom.vn/chinh-thuc-mo-don-dang-ky-cuoc-thi-sinh-vien-kinh-doanh-so-2026",
+      "published_at": "2026-09-10",
+      "source_type": "organizer_announcement",
+      "authority": "organizer_association",
+      "claims": [
+        "2026 launch and registration window"
+      ],
+      "notes": "Announcement/season metadata. For detailed rules, retain the official booklet when obtained."
+    },
+    {
+      "source_id": "SRC_DBC_HISTORY_VECOM",
+      "competition": "dbc",
+      "publisher": "VECOM",
+      "title": "Lễ phát động Cuộc thi Sinh viên Kinh doanh số 2026 – quy mô 4 mùa đầu",
+      "url": "https://vecom.vn/le-phat-dong-cuoc-thi-sinh-vien-kinh-doanh-so-2026",
+      "published_at": "2026-09-11",
+      "source_type": "organizer_statement",
+      "authority": "organizer_association",
+      "claims": [
+        "Across 2022-2025: more than 1,600 teams, more than 8,300 students, nearly 90 universities, more than 40 business partners"
+      ],
+      "notes": "Organizer association source; cumulative four-season aggregate, not season-level data."
+    },
+    {
+      "source_id": "SRC_SV_2026_DDDN",
+      "competition": "sv_startup",
+      "publisher": "Diễn đàn Doanh nghiệp",
+      "title": "SV_STARTUP 2026: Ý tưởng khởi nghiệp hôm nay là sự trưởng thành doanh nghiệp tương lai",
+      "url": "https://diendandoanhnghiep.vn/sv_startup-2026-y-tuong-khoi-nghiep-hom-nay-la-su-truong-thanh-doanh-nghiep-tuong-lai-10177463.html",
+      "published_at": null,
+      "source_type": "media_event_report",
+      "authority": "reputable_media_reporting_officials",
+      "claims": [
+        "880 projects submitted; 135 selected for final in edition VIII",
+        "2026 emphasizes prototypes, test results, user/partner feedback"
+      ],
+      "notes": "Article contains remarks from Ministry of Education and Training officials; publication date needs verification in production."
+    },
+    {
+      "source_id": "SRC_SV_2025_MOET_PORTAL",
+      "competition": "sv_startup",
+      "publisher": "Trung tâm Phát triển GDĐT phía Nam / MOET-related portal",
+      "title": "Ngày hội Khởi nghiệp quốc gia của học sinh, sinh viên, nơi kết tinh trí tuệ và khát vọng",
+      "url": "https://vp2moet.edu.vn/7919-2/",
+      "published_at": null,
+      "source_type": "government_education_portal",
+      "authority": "government_education_portal",
+      "claims": [
+        "2025 season VII: 775 projects submitted; 125 finalists",
+        "includes school, vocational and higher-education project cohorts"
+      ],
+      "notes": "The contest is multi-education-level; do not treat the complete entrant pool as university-only."
+    },
+    {
+      "source_id": "SRC_SV_2025_NHANDAN",
+      "competition": "sv_startup",
+      "publisher": "Nhân Dân",
+      "title": "125 dự án vào chung kết cuộc thi Học sinh, sinh viên với ý tưởng khởi nghiệp 2025",
+      "url": "https://nhandan.vn/125-du-an-vao-chung-ket-cuoc-thi-hoc-sinh-sinh-vien-voi-y-tuong-khoi-nghiep-2025-post873513.html",
+      "published_at": "2025-04-13",
+      "source_type": "national_media",
+      "authority": "reputable_media",
+      "claims": [
+        "775 submitted projects; 125 selected finalists"
+      ],
+      "notes": "Independent corroboration of the 2025 funnel."
+    },
+    {
+      "source_id": "SRC_SV_RUBRIC_QD3344",
+      "competition": "sv_startup",
+      "publisher": "LuatVietnam (legal document reproduction)",
+      "title": "Quyết định 3344/QĐ-BGDĐT năm 2025 – Thể lệ SV_STARTUP lần VIII",
+      "url": "https://luatvietnam.vn/giao-duc/quyet-dinh-3344-qd-bgddt-2025-ban-hanh-the-le-cuoc-thi-hoc-sinh-sinh-vien-voi-y-tuong-khoi-nghiep-lan-viii-421380-d1.html",
+      "published_at": "2025-12-05",
+      "source_type": "legal_decision_reproduction",
+      "authority": "legal_document_republication",
+      "claims": [
+        "university-student semifinal rubric 100 points: necessity/application 20; feasibility/potential 30; originality/innovation 30; presentation/evidence 10; team capability/spirit 10",
+        "final rubric 100 points across eight categories"
+      ],
+      "notes": "A reproduction of the Ministry decision; production system should retain an official copy/PDF from MOET as primary document."
+    },
+    {
+      "source_id": "SRC_VYLT_2026_MOIT",
+      "competition": "vylt",
+      "publisher": "Cổng thông tin Logistics Việt Nam / Ministry of Industry and Trade",
+      "title": "12 đội thi xuất sắc nhất tranh tài tại Vòng Chung kết VYLT 2026",
+      "url": "https://www.logistics.gov.vn/12-doi-thi-xuat-sac-nhat-tranh-tai-tai-vong-chung-ket-cuoc-thi-tai-nang-tre-logistics-viet-nam-2026/",
+      "published_at": "2026-11-29",
+      "source_type": "government_sector_portal_event_report",
+      "authority": "government_portal",
+      "claims": [
+        "506 teams and 2,024 candidates at university selection stage; 55 semifinal teams; 12 national finalists"
+      ],
+      "notes": "Retrospective final report. Another earlier announcement states 54 semifinal teams; store conflict flag for semifinal count."
+    },
+    {
+      "source_id": "SRC_VYLT_2026_SEMI_VALOMA",
+      "competition": "vylt",
+      "publisher": "VALOMA / Cục Xuất nhập khẩu",
+      "title": "VYLT 2026 semifinal to feature 54 teams",
+      "url": "https://logistics.gov.vn/tin-hoat-dong/vong-ban-ket-cuoc-thi-tai-nang-tre-logistics-viet-nam-2026-se-quy-tu-54-doi-thi-den-tu-cac-truong-dai-hoc-cao-dang-tren-toan-quoc",
+      "published_at": "2026-10-12",
+      "source_type": "organizer_association_announcement",
+      "authority": "organizer_association_government_sector_portal",
+      "claims": [
+        "54 teams selected for semifinal stage"
+      ],
+      "notes": "Conflicts with the later government portal final retrospective reporting 55 semifinal teams."
+    },
+    {
+      "source_id": "SRC_VYLT_HISTORY_VALOMA",
+      "competition": "vylt",
+      "publisher": "VALOMA",
+      "title": "Thông cáo báo chí Information Day VYLT 2025",
+      "url": "https://valoma.vn/cuoc-thi-vnylt/thong-cao-bao-chi-ngay-hoi-thong-tin-cuoc-thi-tai-nang-tre-logistics-viet-nam-2025-ai-bat-lua-ky-nguyen-bung-sang/",
+      "published_at": null,
+      "source_type": "organizer_association_press_release",
+      "authority": "organizer_association",
+      "claims": [
+        "2018-2024 team and school series; VYLT 2025 4 students per team, under 23; 12 national finalists"
+      ],
+      "notes": "Use as official association series data; season-wise student counts are only available for selected years."
+    },
+    {
+      "source_id": "SRC_BKI_2025_HCMUT",
+      "competition": "bki",
+      "publisher": "Ho Chi Minh City University of Technology (HCMUT)",
+      "title": "From dream to glory - The Grand Final story (BKI 2025)",
+      "url": "https://bk-innovation.hcmut.edu.vn/tintuc/the-grand-final-story",
+      "published_at": "2025-08-13",
+      "source_type": "host_university_announcement",
+      "authority": "host_university",
+      "claims": [
+        "189 registered projects; 50 teams in Grand Final; 4 competition categories; since 2018 646 projects across eight seasons"
+      ],
+      "notes": "Host university source. Keep project and team units separate."
+    },
+    {
+      "source_id": "SRC_BKI_2025_MST",
+      "competition": "bki",
+      "publisher": "Ministry of Science and Technology portal",
+      "title": "Bach Khoa Innovation 2025 project competition report",
+      "url": "https://mst.gov.vn/",
+      "published_at": null,
+      "source_type": "government_portal_report",
+      "authority": "government_portal",
+      "claims": [
+        "189 projects; 50 teams reached Grand Final"
+      ],
+      "notes": "Search-result corroboration; deep link should be added during source verification before production."
+    },
+    {
+      "source_id": "SRC_BRANDSTORM_VN_2025_LOREAL",
+      "competition": "brandstorm",
+      "publisher": "L'Oréal (official LinkedIn channel)",
+      "title": "Congratulations to the champions of L'Oréal Brandstorm Vietnam 2025",
+      "url": "https://www.linkedin.com/posts/lor%C3%A9al_congratulations-to-the-champions-of-lor%C3%A9al-activity-7322499917824856064-H400",
+      "published_at": "2025-04-23",
+      "source_type": "organizer_social_post",
+      "authority": "organizer_brand_channel",
+      "claims": [
+        "Top 5 teams at Vietnam national finals; champion L'OVATION from RMIT; represented Vietnam at international finals"
+      ],
+      "notes": "Official organizer social channel; national finalist count."
+    },
+    {
+      "source_id": "SRC_BRANDSTORM_VN_2025_THANHNIEN",
+      "competition": "brandstorm",
+      "publisher": "Báo Thanh Niên",
+      "title": "Đội RMIT chiến thắng cuộc thi L'Oréal Brandstorm 2025, giành suất đến Paris",
+      "url": "https://thanhnien.vn/doi-rmit-chien-thang-cuoc-thi-loreal-brandstorm-2025-gianh-suat-den-paris-185250424112038625.htm",
+      "published_at": "2025-04-24",
+      "source_type": "national_media",
+      "authority": "reputable_media",
+      "claims": [
+        ">6,000 applications in Vietnam; 5 finalist teams; 15 contestants from 5 universities"
+      ],
+      "notes": "Applications are individual application count, finalists are teams; don't compute a funnel percentage across these units."
+    },
+    {
+      "source_id": "SRC_BRANDSTORM_RULES_2026",
+      "competition": "brandstorm",
+      "publisher": "L'Oréal",
+      "title": "L'Oréal Brandstorm 2025/2026 Official Rules",
+      "url": "https://d32gkk464bsqbe.cloudfront.net/activities/o/BRANDSTORM_2026_OFFICIAL_RULES.pdf?v=6.8.13",
+      "published_at": null,
+      "source_type": "official_rules_pdf",
+      "authority": "organizer_official_rules",
+      "claims": [
+        "team of 3; 3-minute video; 3 slides; business and team evaluations receive equal weight"
+      ],
+      "notes": "Rules are global/current cycle 2025/26. Keep separate from Vietnam 2025 historical finalist numbers."
+    },
+    {
+      "source_id": "SRC_CFA_VN_2025_26_FILI",
+      "competition": "cfa_rc",
+      "publisher": "FiLi – Tạp chí điện tử Tài chính và Cuộc sống",
+      "title": "FTU HCMC II wins CFA Institute Research Challenge Vietnam 2025-2026",
+      "url": "https://fili.vn/2025/12/truong-dh-ngoai-thuong-co-so-ii-tphcm-vo-dich-cfa-institute-research-challenge-viet-nam-202582112026-4511-1386221.htm",
+      "published_at": "2025-12-30",
+      "source_type": "financial_media_event_report",
+      "authority": "reputable_financial_media",
+      "claims": [
+        "28 teams nationwide; 4 teams at national final; FTU HCMC II champion; VinUni runner-up; two advanced to subregional"
+      ],
+      "notes": "Strong local event report; article date is 30 Dec 2025 and event date is 20 Dec 2025."
+    },
+    {
+      "source_id": "SRC_CFA_VN_2025_26_PVI",
+      "competition": "cfa_rc",
+      "publisher": "PVI Holdings",
+      "title": "CFA Institute Research Challenge 2025-2026: PVI supports Vietnam representatives",
+      "url": "https://pviholdings.com.vn/en/news-details?id=6002",
+      "published_at": "2025-12-23",
+      "source_type": "subject_company_event_report",
+      "authority": "competition_subject_company",
+      "claims": [
+        "National final on 20 Dec 2025; FTU HCMC II champion; VinUni runner-up"
+      ],
+      "notes": "Subject company report corroborates winners, but not entrant/finalist counts."
+    },
+    {
+      "source_id": "SRC_CFA_REPORT_GUIDELINES",
+      "competition": "cfa_rc",
+      "publisher": "CFA Institute",
+      "title": "Research Challenge Written Report Guidelines",
+      "url": "https://www.cfainstitute.org/sites/default/files/-/media/documents/support/research-challenge/challenge/rc-written-report-guidelines.pdf",
+      "published_at": null,
+      "source_type": "official_guidelines_pdf",
+      "authority": "organizer_official_guidelines",
+      "claims": [
+        "10-page report plus 10-page appendix; seven rubric sections weighted 5/10/15/20/20/15/15 points"
+      ],
+      "notes": "Generic CFA Institute guideline document; local host may add requirements. Verify cycle-specific version before production."
+    },
+    {
+      "source_id": "SRC_CFA_STUDENTS",
+      "competition": "cfa_rc",
+      "publisher": "CFA Institute",
+      "title": "CFA Institute Research Challenge: Students",
+      "url": "https://www.cfainstitute.org/insights/events/research-challenge/students",
+      "published_at": null,
+      "source_type": "official_program_page",
+      "authority": "organizer_official_page",
+      "claims": [
+        "full-time students at participating university; local effort often 100-150 research/report hours plus 30+ presentation practice hours"
+      ],
+      "notes": "Official global program page. Time commitment is participant survey/majority indication, not mandatory minimum."
+    },
+    {
+      "source_id": "SRC_HULT_HOW",
+      "competition": "hult_prize",
+      "publisher": "Hult Prize Foundation",
+      "title": "How It Works",
+      "url": "https://www.hultprize.org/how-it-works",
+      "published_at": null,
+      "source_type": "official_program_page",
+      "authority": "organizer_official_page",
+      "claims": [
+        "teams of 2-4 students, age 18+, degree program, for-profit venture aligned to an SDG; five stages"
+      ],
+      "notes": "Global rules. Local campus pathways can vary."
+    },
+    {
+      "source_id": "SRC_HULT_CRITERIA",
+      "competition": "hult_prize",
+      "publisher": "Hult Prize Foundation",
+      "title": "Selection Process & Criteria",
+      "url": "https://www.hultprize.org/how-it-works/selection-process-criteria",
+      "published_at": null,
+      "source_type": "official_judging_page",
+      "authority": "organizer_official_page",
+      "claims": [
+        "universal criteria team, idea, impact, business; later PMF/GTM, traction, scaling"
+      ],
+      "notes": "Qualitative public framework; numeric weights not published on this page."
+    },
+    {
+      "source_id": "SRC_HULT_QUALIFIERS",
+      "competition": "hult_prize",
+      "publisher": "Hult Prize Foundation",
+      "title": "Qualifiers",
+      "url": "https://www.hultprize.org/competition/qualifiers",
+      "published_at": null,
+      "source_type": "official_stage_page",
+      "authority": "organizer_official_page",
+      "claims": [
+        "15,000 teams displayed for global qualifier stage"
+      ],
+      "notes": "Global stage-wide number on current webpage; edition/year label not explicit in captured page. Store as undated global reference, not a Vietnam or specific season statistic."
+    },
+    {
+      "source_id": "SRC_CFA_GLOBAL_FACTSHEET_2026",
+      "competition": "cfa_rc",
+      "publisher": "CFA Institute",
+      "title": "2026 Research Challenge Factsheet (2025 participation recap)",
+      "url": "https://cfany.org/wp-content/uploads/2026/09/rc-factsheet-2026.pdf",
+      "published_at": "2026-09",
+      "source_type": "official_factsheet_pdf",
+      "authority": "organizer_official_document",
+      "claims": [
+        "2025 global participation: 7,000+ students, 1,100+ universities, 120 local challenges, 150+ CFA Societies, nearly 100 countries"
+      ],
+      "notes": "PDF is hosted by CFA Society New York but is a CFA Institute factsheet. Metrics refer to 2025 participation recap, not Vietnam-only."
+    },
+    {
+      "source_id": "SRC_CFA_FORMAT_TEAM_SIZE",
+      "competition": "cfa_rc",
+      "publisher": "CFA Institute",
+      "title": "Research Challenge – competition format and team size",
+      "url": "https://www.cfainstitute.org/insights/events/research-challenge",
+      "published_at": null,
+      "source_type": "official_program_page",
+      "authority": "organizer_official_page",
+      "claims": [
+        "University teams consist of 3-5 undergraduate or graduate students; local, subregional, regional and global pathway"
+      ],
+      "notes": "Global format; local rules may supplement."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hustlyspace-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hustlyspace
+      POSTGRES_USER: hustlyspace
+      POSTGRES_PASSWORD: hustlyspace_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - hustlyspace_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hustlyspace -d hustlyspace"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  hustlyspace_pgdata:
