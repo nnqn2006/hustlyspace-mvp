@@ -9,6 +9,8 @@ from app.api.v1.endpoints.student_profile import router as student_profile_route
 from app.api.v1.endpoints.competition_taxonomy_mappings import router as competition_taxonomy_mappings_router
 from app.api.v1.endpoints.competition_taxonomy_review import router as competition_taxonomy_review_router
 from app.api.v1.endpoints.matching import router as matching_router
+from app.api.v1.endpoints.onboarding import router as onboarding_router
+from app.api.v1.endpoints.preparation import router as preparation_router
 
 api_router = APIRouter()
 api_router.include_router(health_router)
@@ -21,3 +23,5 @@ api_router.include_router(student_profile_router)
 api_router.include_router(competition_taxonomy_mappings_router)
 api_router.include_router(competition_taxonomy_review_router)
 api_router.include_router(matching_router)
+api_router.include_router(onboarding_router)
+api_router.include_router(preparation_router)

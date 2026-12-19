@@ -1,6 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import PersonalizedRecommendations from './components/PersonalizedRecommendations';
 import StudentPortfolioPage from './components/StudentPortfolioPage';
+import { isSupabaseConfigured, signUpWithSupabase, signInWithSupabase, getCurrentSupabaseUser, signOutSupabase } from './lib/supabaseAuth';
+import { studentPortfolioApi } from './api/studentPortfolio';
+import { preparationApi } from './api/preparation';
 import {
   Rocket, Search, Bell, ChevronDown, ChevronRight, ArrowRight, ArrowLeft,
   CalendarDays, MapPin, Clock3, Bookmark, BookmarkCheck, SlidersHorizontal,
@@ -164,12 +167,10 @@ function getProfileCompleteness(profile) {
 }
 
 function App() {
-  const [profile, setProfile] = useState(() => readSavedProfile());
-  const [screen, setScreen] = useState(() => {
-    const saved = readSavedProfile();
-    return saved?.complete ? 'home' : saved ? 'profile-wizard' : 'landing';
-  });
+  const [profile, setProfile] = useState(null);
+  const [screen, setScreen] = useState('landing');
   const [authMode, setAuthMode] = useState('signup');
+  const [authReady, setAuthReady] = useState(false);
   const [selectedId, setSelectedId] = useState(competitions[0].id);
   const [savedIds, setSavedIds] = useState(() => readSavedState('hustlyspace.savedCompetitions', []));
   const [preparingIds, setPreparingIds] = useState(() => readSavedState('hustlyspace.preparingCompetitions', []));
@@ -180,15 +181,52 @@ function App() {
   const selectedCompetition = competitions.find(c => c.id === selectedId) || competitions[0];
   const selectedMatch = scoreCompetition(profile, selectedCompetition);
 
-  const persistProfile = nextProfile => {
-    setProfile(nextProfile);
-    try {
-      if (nextProfile) window.localStorage.setItem('hustlyspace.profile', JSON.stringify(nextProfile));
-      else window.localStorage.removeItem('hustlyspace.profile');
-    } catch (error) {
-      console.warn('Could not persist the Hustlyspace profile:', error);
-    }
-  };
+  useEffect(() => {
+    let active = true;
+    const restore = async () => {
+      if (!isSupabaseConfigured()) {
+        if (active) setAuthReady(true);
+        return;
+      }
+      try {
+        const user = await getCurrentSupabaseUser();
+        if (!active) return;
+        if (!user) {
+          setProfile(null);
+          setScreen('landing');
+          return;
+        }
+        try {
+          const snapshot = await studentPortfolioApi.getSnapshot(user.email || '');
+          if (!active) return;
+          setProfile(snapshot);
+          setScreen('home');
+        } catch (error) {
+          if (!active) return;
+          if (error.status === 404) {
+            const displayName = user.user_metadata?.display_name || user.user_metadata?.full_name || user.email?.split('@')[0] || '';
+            setProfile({ name: displayName, email: user.email || '', university: '', major: '', year: 'Year 1', location: '', interests: [], skills: [], experience: 'No competition experience', goals: [], hours: '4–6 hours/week', preferred: 'Team-based', challenge: 'Best fit', complete: false });
+            setScreen('profile-wizard');
+          } else {
+            setNotice(error.message || 'Could not load your student profile.');
+            setScreen('landing');
+          }
+        }
+      } catch (error) {
+        if (active) {
+          setProfile(null);
+          setScreen('landing');
+          setNotice(error.message || 'Could not restore your session. Please log in again.');
+        }
+      } finally {
+        if (active) setAuthReady(true);
+      }
+    };
+    restore();
+    return () => { active = false; };
+  }, []);
+
+  const persistProfile = nextProfile => setProfile(nextProfile);
   const navigate = (next) => { setScreen(next); setNotice(''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const openDetail = id => { setSelectedId(id); navigate('competition-detail'); };
   const toggleSave = id => {
@@ -219,25 +257,73 @@ function App() {
     if (competition.officialUrl) window.open(competition.officialUrl,'_blank','noopener,noreferrer');
     else setNotice('The official registration URL is not configured in this demo. Registration remains on the organizer website.');
   };
-  const finishAuth = (mode,email,fullName) => {
-    const fallbackName = email.split('@')[0].replace(/[._-]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+
+  const finishAuth = async (mode, email, fullName, password) => {
     if (mode === 'signup') {
-      persistProfile({ ...(profile || {}), email, name: fullName?.trim() || fallbackName, complete: false });
+      const result = await signUpWithSupabase(email, password, fullName);
+      if (result.confirmationRequired) return { confirmationRequired: true };
+      const user = await getCurrentSupabaseUser();
+      setProfile({ name: fullName.trim(), email, university: '', major: '', year: 'Year 1', location: '', interests: [], skills: [], experience: 'No competition experience', goals: [], hours: '4–6 hours/week', preferred: 'Team-based', challenge: 'Best fit', complete: false });
       navigate('profile-wizard');
-      return;
+      return { confirmationRequired: false };
     }
-    // Sign-in never blocks access to the main Hustlyspace experience with the profile wizard.
-    // A production app would fetch the signed-in user's existing profile from the backend.
-    const returningProfile = profile
-      ? { ...profile, email, complete: true }
-      : { ...initialProfile, name: fallbackName, email, university: '', major: '', year: 'Year 1', location: '', interests: [], skills: [], experience: 'No competition experience', goals: [], hours: '4–6 hours/week', preferred: 'Either', challenge: 'Best fit', tagline: '', bio: '', complete: true, needsProfileCompletion: true };
-    persistProfile(returningProfile);
-    setScreen('home');
-    setNotice('Welcome back. You can complete or update your profile any time from your avatar.');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    await signInWithSupabase(email, password);
+    const user = await getCurrentSupabaseUser();
+    try {
+      const snapshot = await studentPortfolioApi.getSnapshot(email);
+      persistProfile(snapshot);
+      navigate('home');
+      setNotice('Welcome back. Your account and student portfolio have been loaded.');
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      const displayName = user?.user_metadata?.display_name || user?.user_metadata?.full_name || email.split('@')[0];
+      setProfile({ name: displayName, email, university: '', major: '', year: 'Year 1', location: '', interests: [], skills: [], experience: 'No competition experience', goals: [], hours: '4–6 hours/week', preferred: 'Team-based', challenge: 'Best fit', complete: false });
+      navigate('profile-wizard');
+    }
+    return { confirmationRequired: false };
   };
-  const finishProfile = data => { persistProfile({ ...data, complete: true }); navigate('home'); };
+
+  const finishProfile = async data => {
+    const studyYear = Number.parseInt(String(data.year || '').replace(/\D/g, ''), 10);
+    const hourNumbers = (String(data.hours || '').match(/\d+/g) || []).map(Number);
+    const availableHours = hourNumbers.length > 1 ? Math.round((hourNumbers[0] + hourNumbers[1]) / 2) : hourNumbers[0] || 6;
+    const levelMap = { Beginner: 1, Basic: 2, Intermediate: 3, Advanced: 4 };
+    const challengeMap = { 'Beginner-friendly': 'beginner', 'Best fit': 'intermediate', 'Stretch challenge': 'advanced', 'Show me all levels': 'open' };
+    const preferredTeamFormat = data.preferred === 'Individual' ? 'individual' : data.preferred === 'Either' ? 'either' : 'team';
+    const result = await studentPortfolioApi.completeOnboarding({
+      display_name: data.name.trim(),
+      university: data.university.trim(),
+      major: data.major.trim(),
+      study_year: studyYear >= 1 && studyYear <= 8 ? studyYear : null,
+      province: data.location || null,
+      interests: data.interests || [],
+      skills: (data.skills || []).map(skill => ({ skill_name: skill.name, self_assessed_level: levelMap[skill.level] || 1 })),
+      goals: data.goals || [],
+      experience_summary: data.experience || null,
+      available_hours_per_week: Math.min(80, Math.max(0, availableHours)),
+      preferred_team_format: preferredTeamFormat,
+      challenge_preference: challengeMap[data.challenge] || 'open',
+    });
+    const snapshot = await studentPortfolioApi.getSnapshot(data.email || '');
+    persistProfile(snapshot);
+    navigate('home');
+    if (result.unmatched_skills?.length) {
+      setNotice(`Profile saved. These skills need taxonomy mapping before they can be used in matching: ${result.unmatched_skills.join(', ')}.`);
+    } else {
+      setNotice('Your onboarding profile has been saved to your Hustlyspace account.');
+    }
+  };
+
+  const logout = async () => {
+    try { await signOutSupabase(); } finally {
+      persistProfile(null);
+      window.localStorage.removeItem('hustlyspace.profile');
+      navigate('landing');
+    }
+  };
   const onNav = destination => navigate(destination);
+
+  if (!authReady) return <div className="app-shell"><main className="auth-shell"><section className="auth-card"><div className="auth-form-wrap"><Brand onClick={() => {}}/><p>Restoring your Hustlyspace session…</p></div></section></main></div>;
 
   return <div className="app-shell">
     {screen === 'landing' ? (
@@ -248,7 +334,7 @@ function App() {
       <ProfileWizard initial={profile} onComplete={finishProfile} onBack={() => navigate('auth')} />
     ) : (
       <>
-        <AppHeader screen={screen} profile={profile} onNavigate={onNav} onLogout={() => { persistProfile(null); navigate('landing'); }} onEditProfile={() => navigate('profile')} />
+        <AppHeader screen={screen} profile={profile} onNavigate={onNav} onLogout={logout} onEditProfile={() => navigate('profile')} />
         {screen === 'home' && <HomePage profile={profile} savedIds={savedIds} onOpen={openDetail} onSave={toggleSave} onProfile={() => navigate('profile')} />}
         {screen === 'competition-detail' && <CompetitionDetail competition={selectedCompetition} profile={profile} match={selectedMatch} saved={savedIds.includes(selectedId)} onToggleSave={toggleSave} onPrepare={() => startPreparation(selectedId)} onRegister={() => goRegister(selectedCompetition)} onTeam={() => { setTeamCompetitionId(selectedId); navigate('team-pool'); }} onBack={() => navigate('home')} />}
         {screen === 'readiness' && <ReadinessPage competition={selectedCompetition} profile={profile} tasksDone={tasksDone[selectedId] || []} onToggleTask={idx => togglePreparationTask(selectedId, idx)} onUpdateProfile={() => navigate('profile')} onRegister={() => goRegister(selectedCompetition)} onTeam={() => { setTeamCompetitionId(selectedId); navigate('team-pool'); }} onBack={() => navigate('competition-detail')} />}
@@ -262,7 +348,6 @@ function App() {
     )}
   </div>;
 }
-
 function Pill({ tone = 'default', children }) {
   const className = tone === 'default' ? 'pill' : `pill ${tone}`;
   return <span className={className}>{children}</span>;
@@ -296,13 +381,24 @@ function FeatureCard({icon,title,text}) { return <article className="public-feat
 function PublicFooter({onSignup,onLogin}) { return <footer className="public-footer"><Brand onClick={() => window.scrollTo({top:0,behavior:'smooth'})}/><span>Built to connect, build and grow.</span><div><button onClick={onLogin}>Log in</button><button onClick={onSignup}>Sign up</button></div></footer>; }
 
 function AuthPage({ mode, setMode, onBack, onComplete }) {
-  const [email,setEmail] = useState(''); const [password,setPassword] = useState(''); const [name,setName] = useState(''); const [error,setError] = useState('');
-  const submit = e => { e.preventDefault(); if (!email.includes('@') || password.length < 6) { setError('Enter a valid email and a password with at least 6 characters.'); return; } if (mode==='signup' && name.trim().length<2) { setError('Please enter your name.'); return; } onComplete(mode,email,name); };
-  return <main className="auth-shell"><button className="back-home" onClick={onBack}><ArrowLeft size={15}/> Back to Hustlyspace</button><section className="auth-card"><div className="auth-art"><img src="/assets/hustly-rocket.png" alt="Rocket"/><span>YOUR NEXT CHALLENGE STARTS HERE</span></div><div className="auth-form-wrap"><Brand onClick={onBack}/><div className="section-kicker">WELCOME TO HUSTLYSPACE</div><h1>{mode==='signup' ? 'Create your account' : 'Welcome back'}</h1><p>{mode==='signup' ? 'Start discovering opportunities and build your competition profile.' : 'Log in to continue your Hustlyspace journey.'}</p><form onSubmit={submit} className="auth-form">{mode==='signup' && <label>Full name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name" required/></label>}<label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters" required minLength={6}/></label>{error && <div className="form-error"><AlertCircle size={14}/>{error}</div>}<button className="btn btn-coral full-btn" type="submit">{mode==='signup' ? 'Create account' : 'Log in'} <ArrowRight size={15}/></button></form><div className="auth-switch">{mode==='signup' ? 'Already have an account?' : "Don't have an account?"} <button onClick={()=>{setError('');setMode(mode==='signup'?'login':'signup')}}>{mode==='signup'?'Log in':'Sign up'}</button></div><div className="demo-note"><Info size={13}/> Demo authentication only. No account or password is sent to a server.</div></div></section></main>;
+  const [email,setEmail] = useState(''); const [password,setPassword] = useState(''); const [name,setName] = useState(''); const [error,setError] = useState(''); const [busy,setBusy] = useState(false); const [confirmation,setConfirmation] = useState(false);
+  const submit = async e => {
+    e.preventDefault(); setError(''); setConfirmation(false);
+    if (!email.includes('@') || password.length < 8) { setError('Enter a valid email and a password with at least 8 characters.'); return; }
+    if (mode==='signup' && name.trim().length<2) { setError('Please enter your name.'); return; }
+    setBusy(true);
+    try {
+      const result = await onComplete(mode,email,name,password);
+      if (result?.confirmationRequired) setConfirmation(true);
+    } catch (err) { setError(err.message || 'Authentication failed.'); }
+    finally { setBusy(false); }
+  };
+  return <main className="auth-shell"><button className="back-home" onClick={onBack}><ArrowLeft size={15}/> Back to Hustlyspace</button><section className="auth-card"><div className="auth-art"><img src="/assets/hustly-rocket.png" alt="Rocket"/><span>YOUR NEXT CHALLENGE STARTS HERE</span></div><div className="auth-form-wrap"><Brand onClick={onBack}/><div className="section-kicker">WELCOME TO HUSTLYSPACE</div><h1>{mode==='signup' ? 'Create your account' : 'Welcome back'}</h1><p>{mode==='signup' ? 'Create a secure account to save your profile and preparation journey.' : 'Log in to continue your Hustlyspace journey.'}</p><form onSubmit={submit} className="auth-form">{mode==='signup' && <label>Full name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name" required/></label>}<label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" required autoComplete="email"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters" required minLength={8} autoComplete={mode==='signup'?'new-password':'current-password'}/></label>{error && <div className="form-error"><AlertCircle size={14}/>{error}</div>}{confirmation && <div className="form-success"><CheckCircle2 size={14}/> Account created. Check your email for the Supabase confirmation link, then log in.</div>}<button className="btn btn-coral full-btn" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode==='signup' ? 'Create account' : 'Log in'} <ArrowRight size={15}/></button></form><div className="auth-switch">{mode==='signup' ? 'Already have an account?' : "Don't have an account?"} <button onClick={()=>{setError('');setConfirmation(false);setMode(mode==='signup'?'login':'signup')}}>{mode==='signup'?'Log in':'Sign up'}</button></div><div className="demo-note"><ShieldCheck size={13}/> Your account is managed by Supabase Auth. Passwords are never stored in Hustlyspace.</div></div></section></main>;
 }
-
 function ProfileWizard({ initial, onComplete, onBack }) {
   const [step,setStep] = useState(1);
+  const [saving,setSaving] = useState(false);
+  const [saveError,setSaveError] = useState('');
   const [data,setData] = useState({
     name: initial?.name || '', email: initial?.email || '', university: initial?.university || '', major: initial?.major || '', year: initial?.year || 'Year 1', location: initial?.location || '',
     interests: initial?.interests || [], skills: initial?.skills || [], experience: initial?.experience || 'No competition experience',
@@ -313,14 +409,14 @@ function ProfileWizard({ initial, onComplete, onBack }) {
   const toggleSkill = skill => setData(prev=>{ const exists=prev.skills.some(s=>s.name===skill); if(exists) return {...prev,skills:prev.skills.filter(s=>s.name!==skill)}; if(prev.skills.length>=5) return prev; return {...prev,skills:[...prev.skills,{name:skill,level:'Beginner',evidence:'Self-assessed'}]}; });
   const updateSkill = (name,field,value) => setData(prev=>({...prev,skills:prev.skills.map(s=>s.name===name?{...s,[field]:value}:s)}));
   const validStep1 = data.name.trim() && data.university.trim() && data.major.trim();
-  const next = () => { if (step===1 && !validStep1) return; if (step<3) setStep(step+1); else onComplete(data); };
+  const next = async () => { if (step===1 && !validStep1) return; if (step<3) { setStep(step+1); return; } setSaving(true); setSaveError(''); try { await onComplete(data); } catch (error) { setSaveError(error.message || 'Could not save your profile. Please try again.'); } finally { setSaving(false); } };
   return <main className="wizard-shell"><button className="back-home" onClick={onBack}><ArrowLeft size={15}/> Back</button><div className="wizard-wrap"><div className="wizard-intro"><div className="section-kicker">SET UP YOUR HUSTLYSPACE PROFILE</div><h1>Let's get to know <em>you.</em></h1><p>Your profile helps us surface competitions that match your current experience and the goals you're working toward.</p><div className="wizard-steps">{[1,2,3].map(n=><div className={step===n?'wizard-step active':step>n?'wizard-step done':'wizard-step'} key={n}><span>{step>n?<Check size={13}/>:`0${n}`}</span><small>{n===1?'About you':n===2?'Skills & experience':'Goals & availability'}</small></div>)}</div></div>
     <section className="wizard-card">
       <div className="wizard-card-head"><span>STEP 0{step} OF 03</span><span>{Math.round(step/3*100)}% complete</span></div><div className="wizard-progress"><i style={{width:`${step/3*100}%`}}/></div>
       {step===1 && <div className="wizard-content"><div className="section-kicker">BASIC INFORMATION</div><h2>Tell us about your background.</h2><p>We'll use this to understand your academic context. You can update it later.</p><div className="form-grid"><label>Full name<input value={data.name} onChange={e=>setField('name',e.target.value)} placeholder="Your full name"/></label><label>University<input value={data.university} onChange={e=>setField('university',e.target.value)} placeholder="Your university"/></label><label>Major / Domain<input value={data.major} onChange={e=>setField('major',e.target.value)} placeholder="e.g. Management Information Systems"/></label><label>Academic year<select value={data.year} onChange={e=>setField('year',e.target.value)}>{['Year 1','Year 2','Year 3','Year 4','Graduate','Other'].map(x=><option key={x}>{x}</option>)}</select></label><label className="full-field">Location<input value={data.location || ''} onChange={e=>setField('location',e.target.value)} placeholder="City / Province"/></label></div></div>}
       {step===2 && <div className="wizard-content"><div className="section-kicker">YOUR COMPETITION EXPERIENCE</div><h2>What can you bring to a team?</h2><p>Select up to 5 key skills. You can set a proficiency level and whether it is self-assessed or supported by experience.</p><div className="skill-picker">{skillCatalog.map(skill=><button type="button" key={skill} className={data.skills.some(s=>s.name===skill)?'skill-chip selected':'skill-chip'} onClick={()=>toggleSkill(skill)}>{data.skills.some(s=>s.name===skill)?<Check size={12}/>:<Plus size={12}/>} {skill}</button>)}</div>{data.skills.length>0 && <div className="selected-skills"><div className="subsection-title">YOUR SELECTED SKILLS ({data.skills.length}/5)</div>{data.skills.map(s=><div className="skill-editor" key={s.name}><b>{s.name}</b><select value={s.level} onChange={e=>updateSkill(s.name,'level',e.target.value)}>{['Beginner','Basic','Intermediate','Advanced'].map(v=><option key={v}>{v}</option>)}</select><select value={s.evidence} onChange={e=>updateSkill(s.name,'evidence',e.target.value)}><option>Self-assessed</option><option>Used in a project</option><option>Competition experience</option><option>Verified credential</option></select></div>)}</div>}<label className="stack-label">Competition experience<select value={data.experience} onChange={e=>setField('experience',e.target.value)}>{['No competition experience','Participated in 1–2 competitions','Participated in 3+ competitions','Reached finalist / won an award'].map(x=><option key={x}>{x}</option>)}</select></label></div>}
       {step===3 && <div className="wizard-content"><div className="section-kicker">YOUR GOALS & PREFERENCES</div><h2>What do you want your next challenge to do for you?</h2><p>Your goals help us balance opportunities that fit today with opportunities that help you grow.</p><div className="subsection-title">AREAS OF INTEREST</div><div className="choice-grid">{['Business & Economics','Technology & Engineering','Science & Research','Design & Creativity','Policy & Society'].map(x=><button key={x} className={data.interests.includes(x)?'choice-card selected':'choice-card'} onClick={()=>toggleArray('interests',x)}><span>{data.interests.includes(x)?<CheckCircle2 size={16}/>:<CircleHelp size={16}/>}</span>{x}</button>)}</div><div className="subsection-title space-top">YOUR GOALS</div><div className="choice-grid">{['Build my portfolio','Gain first competition experience','Challenge myself','Win awards','Explore career interests'].map(x=><button key={x} className={data.goals.includes(x)?'choice-card selected':'choice-card'} onClick={()=>toggleArray('goals',x)}><span>{data.goals.includes(x)?<CheckCircle2 size={16}/>:<CircleHelp size={16}/>}</span>{x}</button>)}</div><div className="form-grid compact-grid"><label>Available preparation time<select value={data.hours} onChange={e=>setField('hours',e.target.value)}>{['1–3 hours/week','4–6 hours/week','6–8 hours/week','9–12 hours/week','12+ hours/week'].map(x=><option key={x}>{x}</option>)}</select></label><label>Preferred format<select value={data.preferred} onChange={e=>setField('preferred',e.target.value)}><option>Team-based</option><option>Individual</option><option>Either</option></select></label><label className="full-field">Challenge preference<select value={data.challenge} onChange={e=>setField('challenge',e.target.value)}><option>Beginner-friendly</option><option>Best fit</option><option>Stretch challenge</option><option>Show me all levels</option></select></label></div></div>}
-      <div className="wizard-actions"><button className="btn btn-outline-light" onClick={()=>step===1?onBack():setStep(step-1)}><ArrowLeft size={14}/> {step===1?'Back':'Previous'}</button><button className="btn btn-coral" onClick={next} disabled={step===1&&!validStep1}>{step===3?'Complete my profile':'Continue'} <ArrowRight size={14}/></button></div>
+      {saveError && <div className="form-error"><AlertCircle size={14}/>{saveError}</div>}<div className="wizard-actions"><button className="btn btn-outline-light" onClick={()=>step===1?onBack():setStep(step-1)} disabled={saving}><ArrowLeft size={14}/> {step===1?'Back':'Previous'}</button><button className="btn btn-coral" onClick={next} disabled={saving || (step===1&&!validStep1)}>{saving?'Saving…':step===3?'Complete my profile':'Continue'} <ArrowRight size={14}/></button></div>
     </section></div></main>;
 }
 
@@ -405,32 +501,59 @@ function CompetitionDetail({ competition, profile, match, saved, onToggleSave, o
 }
 function Fact({label,value}) { return <div className="fact"><span>{label}</span><b>{value}</b></div>; }
 
-function ReadinessPage({ competition, profile, tasksDone, onToggleTask, onUpdateProfile, onRegister, onTeam, onBack }) {
-  const match=scoreCompetition(profile,competition);
-  const gapSkills=competition.skills.map((skill,index)=>{
-    const found=(profile?.skills||[]).find(s=>(typeof s==='string'?s:s.name)===skill);
-    const current=found?.level || 'Not assessed';
-    const rank=levelRank[current]||0;
-    const required=index===0||index===1?'Intermediate':'Basic';
-    const requiredRank=levelRank[required];
-    const status=!found?'Needs development':rank>=requiredRank?'Aligned':rank===1?'Priority gap':'Developing';
-    return {name:skill,current,required,status,priority:status==='Priority gap'||status==='Needs development'?'High':status==='Developing'?'Medium':'Low'};
-  }).slice(0,5);
-  const generatedTasks=[
-    {phase:'Understand',day:'DAY 01',title:'Review the official competition brief',detail:'Confirm eligibility, format, deliverables and submission instructions.',skill:'Competition understanding'},
-    {phase:'Build skills',day:'DAY 02–04',title:`Strengthen ${gapSkills.find(s=>s.priority==='High')?.name || competition.skills[0]}`,detail:'Study core concepts and complete a focused practice exercise.',skill:gapSkills.find(s=>s.priority==='High')?.name || competition.skills[0]},
-    {phase:'Build skills',day:'DAY 05–07',title:`Practice ${competition.skills[1] || 'the second required skill'}`,detail:'Apply the skill to a short competition-related task.',skill:competition.skills[1] || 'Practice'},
-    {phase:'Apply',day:'DAY 08–10',title:'Complete a mini competition simulation',detail:'Work through a small task using the published evaluation criteria.',skill:'Integrated practice'},
-    {phase:'Refine',day:'DAY 11–12',title:'Review your work against the rubric',detail:'Identify weak areas and revise your output.',skill:'Rubric-based review'},
-    {phase:'Submit',day:'DAY 13–14',title:'Finalize your submission checklist',detail:'Check the deliverables and prepare for the official application process.',skill:'Final readiness'}
-  ];
-  const percent=Math.round(tasksDone.length/generatedTasks.length*100);
-  return <main className="page-shell readiness-page"><button className="back-link" onClick={onBack}><ArrowLeft size={14}/> Back to competition</button><div className="readiness-heading"><div><div className="section-kicker">YOUR PERSONALIZED PREPARATION</div><h1>Let's get you competition-ready.</h1><p>We compared your profile with the selected competition's skills and evaluation framework.</p></div><div className="readiness-rocket"><img src="/assets/hustly-rocket.png" alt="Rocket"/></div></div><div className="selected-comp-banner"><div><Pill tone="teal">Selected competition</Pill><h2>{competition.title}</h2><p>{competition.organizer} · Deadline: {competition.deadline}</p></div><div className="selected-fit"><b>{match.score}%</b><span>Profile alignment</span></div></div><div className="plan-saved-banner"><ShieldCheck size={14}/><span>This preparation plan is saved to <b>Your Activities</b>. Your checked tasks are remembered on this browser in the prototype.</span></div>
-    <div className="readiness-grid"><section className="panel readiness-panel"><div className="section-heading-row"><div><div className="section-kicker">SKILL GAP ANALYSIS</div><h2>Where you stand today</h2><p>Based on your profile inputs and the competition skills map.</p></div><Pill tone="coral">Layer 03</Pill></div><div className="skill-gap-list">{gapSkills.map(s=><div className="gap-row" key={s.name}><div><b>{s.name}</b><span>Current: {s.current} · Suggested: {s.required}</span></div><Pill tone={s.priority==='High'?'coral':s.priority==='Medium'?'teal':'open'}>{s.status}</Pill></div>)}</div><div className="assessment-note"><Info size={14}/> Self-assessed profile data is not a verified skills test. You can update your profile at any time.</div><button className="text-action" onClick={onUpdateProfile}>Update my skills <ArrowRight size={13}/></button></section>
-      <section className="panel plan-panel"><div className="plan-top"><div><div className="section-kicker">PREPARATION ROADMAP</div><h2>Your 14-day plan</h2><p>Suggested tasks based on the competition and your available time ({profile?.hours || '4–6 hours/week'}).</p></div><div className="progress-ring" style={{'--progress':`${percent*3.6}deg`}}><div><b>{percent}%</b><small>Done</small></div></div></div><div className="task-progress-line"><i style={{width:`${percent}%`}}/></div><div className="task-list">{generatedTasks.map((task,index)=><label className={tasksDone.includes(index)?'prep-task completed':'prep-task'} key={task.title}><input type="checkbox" checked={tasksDone.includes(index)} onChange={()=>onToggleTask(index)}/><span className="task-check"><Check size={12}/></span><span className="task-copy"><small>{task.day} · {task.phase} · {task.skill}</small><b>{task.title}</b><span>{task.detail}</span></span></label>)}</div><div className="plan-footnote"><ShieldCheck size={14}/> This is a suggested preparation plan. Verify all tasks against the official competition brief and current deadline.</div></section></div>
+function ReadinessPage({ competition, profile, onUpdateProfile, onRegister, onTeam, onBack }) {
+  const match = scoreCompetition(profile, competition);
+  const [plan, setPlan] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [savingTaskId, setSavingTaskId] = useState('');
+  const [error, setError] = useState('');
+
+  const loadOrGenerate = async (force = false) => {
+    setLoading(true); setError('');
+    try {
+      if (!force) {
+        const existing = await preparationApi.listPlans(competition.id);
+        if (existing.length) { setPlan(existing[0]); setLoading(false); return; }
+      }
+      const generated = await preparationApi.generatePlan({
+        competition_slug: competition.id,
+        competition_title: competition.title,
+        competition_description: competition.description,
+        required_skills: competition.skills,
+        rubric_criteria: competition.rubric.map(([criterion, weight_percent]) => ({ criterion, weight_percent })),
+        deadline_label: competition.deadline,
+      });
+      setPlan(generated);
+    } catch (err) {
+      setError(err.message || 'Could not generate your AI preparation plan.');
+    } finally { setLoading(false); }
+  };
+
+  useEffect(() => { loadOrGenerate(false); }, [competition.id]);
+
+  const completedIds = plan?.completed_task_ids || [];
+  const roadmap = plan?.plan_data?.roadmap || [];
+  const percent = roadmap.length ? Math.round(completedIds.length / roadmap.length * 100) : 0;
+  const toggleTask = async (task, checked) => {
+    if (!plan || savingTaskId) return;
+    setSavingTaskId(task.task_id); setError('');
+    try {
+      const updated = await preparationApi.updateTask(plan.plan_id, task.task_id, checked);
+      setPlan(updated);
+    } catch (err) { setError(err.message || 'Could not save checklist progress.'); }
+    finally { setSavingTaskId(''); }
+  };
+
+  return <main className="page-shell readiness-page"><button className="back-link" onClick={onBack}><ArrowLeft size={14}/> Back to competition</button><div className="readiness-heading"><div><div className="section-kicker">YOUR PERSONALIZED PREPARATION</div><h1>Let's get you competition-ready.</h1><p>Hustlyspace analyzes your saved profile against the competition information and creates an actionable preparation roadmap.</p></div><div className="readiness-rocket"><img src="/assets/hustly-rocket.png" alt="Rocket"/></div></div><div className="selected-comp-banner"><div><Pill tone="teal">Selected competition</Pill><h2>{competition.title}</h2><p>{competition.organizer} · Deadline label: {competition.deadline}</p></div><div className="selected-fit"><b>{match.score}%</b><span>Prototype profile alignment</span></div></div>
+    {error && <div className="api-state api-error"><AlertCircle size={18}/><div><b>{loading ? 'Preparing your plan' : 'Preparation plan issue'}</b><span>{error}</span><small>Check that Supabase login is active, your profile is complete, PostgreSQL migration 0007 has run, and OPENAI_API_KEY is configured on the backend.</small><button className="text-action" onClick={()=>loadOrGenerate(false)}>Try again <ArrowRight size={13}/></button></div></div>}
+    {loading ? <section className="panel plan-panel plan-loading"><Sparkles size={22}/><h2>Creating your personalized roadmap…</h2><p>Hustlyspace is comparing your profile, skills and experience with this competition.</p></section> : plan ? <>
+      <div className="plan-saved-banner"><ShieldCheck size={14}/><span>This AI-generated plan and checklist are saved to your account in PostgreSQL. Checked tasks sync across sessions.</span></div>
+      <div className="readiness-grid"><section className="panel readiness-panel"><div className="section-heading-row"><div><div className="section-kicker">AI SKILL GAP ANALYSIS</div><h2>Where you stand today</h2><p>Based on your persisted student profile and the requirements supplied for this competition.</p></div><Pill tone="coral">AI analysis</Pill></div><div className="plan-summary"><h3>{plan.plan_data.plan_title}</h3><p>{plan.plan_data.summary}</p></div><div className="skill-gap-list">{(plan.plan_data.skill_gaps || []).map((skill,index)=><div className="gap-row" key={`${skill.skill_name}-${index}`}><div><b>{skill.skill_name}</b><span>Current: {skill.current_level} · Target: {skill.target_level}</span><small>{skill.rationale}</small></div><Pill tone={skill.priority==='high'?'coral':skill.priority==='medium'?'teal':'open'}>{skill.priority} priority</Pill></div>)}</div><div className="assessment-note"><Info size={14}/> Self-assessed skills and experience records are contextual inputs, not a verified assessment or guarantee of competition success.</div><button className="text-action" onClick={onUpdateProfile}>Update my skills <ArrowRight size={13}/></button></section>
+      <section className="panel plan-panel"><div className="plan-top"><div><div className="section-kicker">AI PREPARATION ROADMAP</div><h2>Your {plan.plan_data.timeframe_days}-day plan</h2><p>{plan.plan_data.roadmap.length} actionable tasks tailored to your profile and available preparation time.</p></div><div className="progress-ring" style={{'--progress':`${percent*3.6}deg`}}><div><b>{percent}%</b><small>Done</small></div></div></div><div className="task-progress-line"><i style={{width:`${percent}%`}}/></div><div className="task-list">{roadmap.map(task=><label className={completedIds.includes(task.task_id)?'prep-task completed':'prep-task'} key={task.task_id}><input type="checkbox" checked={completedIds.includes(task.task_id)} disabled={Boolean(savingTaskId)} onChange={e=>toggleTask(task,e.target.checked)}/><span className="task-check"><Check size={12}/></span><span className="task-copy"><small>{task.day_range} · {task.phase} · {task.skill_focus} · {task.estimated_hours}h</small><b>{task.title}</b><span>{task.description}</span><em>Deliverable: {task.deliverable}</em></span></label>)}</div><div className="plan-footnote"><ShieldCheck size={14}/> Plan content is AI-generated from supplied profile and competition fields. Confirm official rules, current deadlines and deliverables with the organizer.</div><button className="text-action" onClick={()=>loadOrGenerate(true)} disabled={loading}>Generate a new plan <Sparkles size={13}/></button></section></div>
+      {(plan.plan_data.weekly_advice?.length > 0 || plan.plan_data.assumptions_and_limits?.length > 0) && <section className="panel plan-notes"><h3>Planning notes</h3>{plan.plan_data.weekly_advice?.length > 0 && <><b>Weekly advice</b><ul>{plan.plan_data.weekly_advice.map((item,i)=><li key={i}>{item}</li>)}</ul></>}{plan.plan_data.assumptions_and_limits?.length > 0 && <><b>Assumptions and limitations</b><ul>{plan.plan_data.assumptions_and_limits.map((item,i)=><li key={i}>{item}</li>)}</ul></>}</section>}
+      </> : null}
     <div className="readiness-actions"><button className="btn btn-outline-light" onClick={onTeam}><Users size={14}/> Find teammates</button><button className="btn btn-coral" onClick={onRegister}>Continue to official registration <ExternalLink size={14}/></button></div></main>;
 }
-
 function ProjectsPage() {
   const [filter,setFilter] = useState('All');
   const projects=[{name:'AI-powered Student Planner',type:'Technology',status:'Recruiting',roles:'Frontend, AI/ML',desc:'Building a student planning tool with intelligent task prioritization.'},{name:'Sustainable Campus Initiative',type:'Business',status:'Recruiting',roles:'Research, Marketing',desc:'A student-led initiative exploring practical sustainability on campus.'},{name:'Retail Analytics Dashboard',type:'Data',status:'In progress',roles:'Data Analyst',desc:'Turning retail transaction data into business insights.'}];

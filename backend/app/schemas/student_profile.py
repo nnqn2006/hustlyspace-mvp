@@ -21,6 +21,8 @@ class ProfileCreate(BaseModel):
     instagram_url: str | None = None
     facebook_url: str | None = None
     cv_url: str | None = None
+    goals: list[str] = Field(default_factory=list, max_length=10)
+    experience_summary: str | None = Field(default=None, max_length=300)
     profile_visibility: str = Field(default="private", pattern="^(private|public)$")
 
     @field_validator(
@@ -61,6 +63,8 @@ class ProfileUpdate(BaseModel):
     instagram_url: str | None = None
     facebook_url: str | None = None
     cv_url: str | None = None
+    goals: list[str] | None = Field(default=None, max_length=10)
+    experience_summary: str | None = Field(default=None, max_length=300)
     profile_visibility: str | None = Field(default=None, pattern="^(private|public)$")
 
     @field_validator(
@@ -96,6 +100,8 @@ class StudentProfileOut(BaseModel):
     instagram_url: str | None
     facebook_url: str | None
     cv_url: str | None
+    goals: list[str]
+    experience_summary: str | None
     profile_visibility: str
     created_at: datetime
     updated_at: datetime

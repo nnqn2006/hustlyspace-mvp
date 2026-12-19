@@ -59,6 +59,8 @@ class StudentProfile(Base):
     instagram_url: Mapped[str | None] = mapped_column(Text)
     facebook_url: Mapped[str | None] = mapped_column(Text)
     cv_url: Mapped[str | None] = mapped_column(Text)
+    goals: Mapped[list] = mapped_column(JSON_TYPE, nullable=False, default=list)
+    experience_summary: Mapped[str | None] = mapped_column(Text)
     profile_visibility: Mapped[str] = mapped_column(
         String(20), nullable=False, default="private", server_default="private"
     )

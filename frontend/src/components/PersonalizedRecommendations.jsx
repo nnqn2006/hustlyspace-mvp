@@ -43,7 +43,7 @@ export default function PersonalizedRecommendations() {
     </div>
 
     {loading && <div className="api-state"><LoaderCircle className="api-spin" size={18} /> Loading your recommendations…</div>}
-    {!loading && error && <div className="api-state api-error"><AlertCircle size={18} /><div><b>Could not load personalized recommendations</b><span>{error}</span><small>Check that FastAPI is running and that frontend/.env.local contains the correct VITE_API_BASE_URL and VITE_DEV_USER_ID.</small></div></div>}
+    {!loading && error && <div className="api-state api-error"><AlertCircle size={18} /><div><b>Could not load personalized recommendations</b><span>{error}</span><small>Check that FastAPI is running, you are signed in, and frontend/.env.local contains the correct VITE_API_BASE_URL.</small></div></div>}
     {!loading && !error && payload && <>
       <div className="api-recommendations-summary">
         <b>{payload.recommendations?.length || 0} recommendations</b>

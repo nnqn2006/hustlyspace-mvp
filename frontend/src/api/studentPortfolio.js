@@ -1,10 +1,16 @@
+import { getAccessToken } from "../lib/supabaseAuth";
+
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/v1").replace(/\/$/, "");
 const DEV_USER_ID = import.meta.env.VITE_DEV_USER_ID || "";
 
 async function request(path, { method = "GET", body, signal } = {}) {
-  if (!DEV_USER_ID) throw new Error("Set VITE_DEV_USER_ID in frontend/.env.local before opening Student Portfolio.");
-  const headers = { Accept: "application/json", "X-Dev-User-ID": DEV_USER_ID };
+  const headers = { Accept: "application/json" };
+  const token = await getAccessToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+  else if (import.meta.env.DEV && DEV_USER_ID) headers["X-Dev-User-ID"] = DEV_USER_ID;
+  else throw new Error("Please sign in to access your student profile.");
   if (body !== undefined) headers["Content-Type"] = "application/json";
+
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     headers,
@@ -27,6 +33,7 @@ async function request(path, { method = "GET", body, signal } = {}) {
 
 export const studentPortfolioApi = {
   request,
+  completeOnboarding: (payload) => request("/profile/onboarding", { method: "POST", body: payload }),
   getProfile: () => request("/profile"),
   createProfile: (payload) => request("/profile", { method: "POST", body: payload }),
   updateProfile: (payload) => request("/profile", { method: "PATCH", body: payload }),
@@ -50,4 +57,28 @@ export const studentPortfolioApi = {
   addAchievement: (payload) => request("/profile/achievements", { method: "POST", body: payload }),
   updateAchievement: (id, payload) => request(`/profile/achievements/${id}`, { method: "PATCH", body: payload }),
   deleteAchievement: (id) => request(`/profile/achievements/${id}`, { method: "DELETE" }),
+  getSnapshot: async (email = "") => {
+    const profile = await request("/profile");
+    const [preferences, interests, skills, experiences] = await Promise.all([
+      request("/profile/preferences").catch((error) => error.status === 404 ? null : Promise.reject(error)),
+      request("/profile/interests"), request("/profile/skills"), request("/profile/experiences"),
+    ]);
+    const skillLevel = { 1: "Beginner", 2: "Basic", 3: "Intermediate", 4: "Advanced", 5: "Expert" };
+    return {
+      name: profile.display_name,
+      email,
+      university: profile.university || "",
+      major: profile.major || "",
+      year: profile.study_year ? `Year ${profile.study_year}` : "Year 1",
+      location: profile.province || "",
+      interests: interests.map((item) => item.domain_key.replaceAll("_", " ")),
+      skills: skills.map((item) => ({ name: item.name_en, level: skillLevel[item.self_assessed_level] || "Beginner", evidence: item.verified_evidence_count ? "Verified" : "Self-assessed" })),
+      experience: profile.experience_summary || (experiences.length ? `${experiences.length} portfolio experiences` : "No competition experience"),
+      goals: profile.goals || [],
+      hours: preferences ? `${preferences.available_hours_per_week} hours/week` : "4–6 hours/week",
+      preferred: preferences?.preferred_team_size === 1 ? "Individual" : "Team-based",
+      challenge: preferences?.challenge_preference || "intermediate",
+      complete: true,
+    };
+  },
 };

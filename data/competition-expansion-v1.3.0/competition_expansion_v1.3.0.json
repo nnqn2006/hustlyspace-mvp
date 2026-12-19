@@ -1,0 +1,160 @@
+{
+  "snapshot_date": "2026-12-19",
+  "data_policy": {
+    "source_priority": "official organizer or university sources",
+    "do_not_infer": [
+      "historical participation counts where not disclosed",
+      "acceptance or winning probabilities",
+      "eligibility from incomplete announcements",
+      "registration_open when the published deadline has passed"
+    ],
+    "historical_insight_fallback": "Not disclosed by organizer / no comparable prior edition data found"
+  },
+  "competitions": [
+    {
+      "slug": "greenova_challenge",
+      "name": "GREENOVA Challenge 2027",
+      "organizer": "Ton Duc Thang University and Binh Son Refining and Petrochemical (BSR)",
+      "official_url": "https://greenova.tdtu.vn/",
+      "registration_url": "https://greenova.tdtu.vn/dang-ky",
+      "type": "innovation_startup",
+      "domains": ["green_technology", "energy", "circular_economy", "environment", "digital_transformation", "artificial_intelligence", "entrepreneurship"],
+      "team_size": {"min": 1, "max": 5},
+      "eligibility_summary": "Individuals and teams in Vietnam or internationally with interest in innovation and green technology; under-18 applicants require guardian consent. Detailed organizer rules govern final eligibility.",
+      "registration_status_as_of_2026_12_19": "open",
+      "dates": {
+        "registration_start": "2026-12-04",
+        "registration_deadline": "2027-03-01T23:59:00+07:00",
+        "preliminary": "2027-03-02/2027-03-15",
+        "semifinal": "2027-03-27",
+        "final": "2027-04-23"
+      },
+      "competition_tracks": [
+        {"code": "A", "name": "Ideas, initiatives and conceptual models"},
+        {"code": "B", "name": "Existing product, research solution or prototype"}
+      ],
+      "official_rubric": {
+        "track_A": [
+          {"criterion": "Topic alignment", "weight_pct": 15},
+          {"criterion": "Novelty and creativity", "weight_pct": 30},
+          {"criterion": "Value and problem-solving", "weight_pct": 20},
+          {"criterion": "Feasibility", "weight_pct": 20},
+          {"criterion": "Impact and development potential", "weight_pct": 10},
+          {"criterion": "Presentation and defense", "weight_pct": 5}
+        ],
+        "track_B": [
+          {"criterion": "Topic alignment", "weight_pct": 15},
+          {"criterion": "Novelty and creativity", "weight_pct": 25},
+          {"criterion": "Scientific and technological basis", "weight_pct": 10},
+          {"criterion": "Prototype completeness and testing", "weight_pct": 15},
+          {"criterion": "Practical application and implementation", "weight_pct": 20},
+          {"criterion": "Value, impact and development potential", "weight_pct": 10},
+          {"criterion": "Presentation and defense", "weight_pct": 5}
+        ]
+      },
+      "historical_insights": {
+        "status": "not_disclosed",
+        "note": "2027 edition is the currently announced edition; no comparable prior-edition participation or outcome metrics were found in the official sources reviewed.",
+        "available_current_facts": {"prize_pool_vnd": 500000000, "bsr_real_world_challenges_announced": 6}
+      },
+      "sources": [
+        "https://greenova.tdtu.vn/the-le",
+        "https://greenova.tdtu.vn/",
+        "https://bsr.com.vn/vi/w/bsr-phat-dong-greenova-challenge-2027-voi-tong-giai-thuong-500-trieu-dong"
+      ]
+    },
+    {
+      "slug": "ima_asiapac_student_case_2027",
+      "name": "IMA AsiaPac Student Case Competition 2027",
+      "organizer": "Institute of Management Accountants (IMA)",
+      "official_url": "https://imasccapac.secure-platform.com/a",
+      "type": "business_case",
+      "domains": ["management_accounting", "business_analysis", "data_analytics", "financial_analysis", "presentation"],
+      "team_size": {"min": 3, "max": 5},
+      "eligibility_summary": "Each campus of a college or university in Asia Pacific may select team(s) of 3–5 students. Membership, team composition and faculty-advisor requirements must be checked against the official 2027 rules.",
+      "registration_status_as_of_2026_12_19": "open",
+      "dates": {
+        "submission_deadline": "2027-03-12",
+        "preliminary_evaluation": "2027-03-18/2027-04-23",
+        "finalists_announced": "2027-04-30",
+        "finalist_preparation": "2027-05-01/2027-05-21",
+        "final": "2027-06-05"
+      },
+      "submission_requirements": ["Online submission", "PowerPoint up to 40 slides", "Ethics and compliance forms", "20-minute presentation and 10-minute Q&A for finalists"],
+      "ai_policy": "AI may support research, brainstorming, drafting, editing and presentation preparation, but must not replace the team's own critical thinking and decisions; teams must fact-check and be able to explain AI use.",
+      "historical_insights": {
+        "status": "limited_comparable_history",
+        "note": "The 2027 AsiaPac page confirms four finalists. IMA global Student Case Competition winner records for 2023–2025 are a separate global scope and must not be presented as AsiaPac edition results.",
+        "global_series_winners": [
+          {"year": 2023, "institution": "University of Nevada, Las Vegas", "scope": "global IMA series"},
+          {"year": 2024, "institution": "University of Nevada, Las Vegas", "scope": "global IMA series"},
+          {"year": 2025, "institution": "Mercer University", "scope": "global IMA series"}
+        ],
+        "current_official_fact": {"asia_pacific_finalists": 4}
+      },
+      "sources": ["https://imasccapac.secure-platform.com/a", "https://www.imanet.org/ima-student-case-competition"]
+    },
+    {
+      "slug": "cibcc_2027",
+      "name": "Chulalongkorn International Business Case Competition (CIBCC) 2027",
+      "organizer": "Chulalongkorn Business School",
+      "official_url": "https://cibcc.net/",
+      "type": "international_business_case",
+      "domains": ["business_strategy", "case_analysis", "problem_solving", "presentation", "teamwork"],
+      "registration_status_as_of_2026_12_19": "invitation_only_or_organizer_selected",
+      "dates": {"event": "2027-05-17/2027-05-23"},
+      "eligibility_summary": "Undergraduate teams from invited/participating universities; not a general open-registration opportunity based on the published official information reviewed.",
+      "format_current_edition": "Official page announces the 13th edition. Confirm 2027 case format and invited-team roster with the organizer; do not copy prior-year format as a 2027 rule without confirmation.",
+      "historical_insights": {
+        "status": "available_for_2025_2026",
+        "editions": [
+          {"year": 2025, "edition_number": 11, "event_dates": "2025-05-19/2025-05-26", "metric_note": "Official page identifies the 11th edition and participating universities; no team count inferred."},
+          {"year": 2026, "edition_number": 12, "event_dates": "2026-05-18/2026-05-24", "participating_universities": 20, "case_format": {"case_A_hours": 8, "case_A_weight_pct": 30, "case_B_hours": 24, "case_B_weight_pct": 70}, "results": ["Queen's University", "University of Toronto", "University of Florida", "Rotterdam School of Management"]}
+        ]
+      },
+      "sources": ["https://cibcc.net/", "https://www.chulalongkornbusinessschool.com/"]
+    },
+    {
+      "slug": "tdtu_innostartup_2026_2027",
+      "name": "TDTU InnoStartup Challenge 2026–2027",
+      "organizer": "Ton Duc Thang University – Center for Enterprise Cooperation and Startup",
+      "official_url": "https://www.tdtu.edu.vn/",
+      "type": "startup_innovation",
+      "domains": ["artificial_intelligence", "digital_transformation", "manufacturing", "agriculture_food", "education_services", "healthcare", "sustainability"],
+      "team_size": {"min": 1, "max": 5},
+      "registration_status_as_of_2026_12_19": "closed",
+      "dates": {"registration_deadline": "2026-11-19T17:00:00+07:00", "preliminary": "2026-12-01/2026-12-10", "semifinal": "2026-12-22/2026-12-25", "final": "2027-01-07"},
+      "eligibility_summary": "TDTU students, students from higher-education institutions in Ho Chi Minh City and partner institutions, subject to the current rules.",
+      "historical_insights": {"status": "not_disclosed", "note": "No comparable prior-edition participation or results metrics were verified in the official announcement used for this record."},
+      "sources": ["https://www.tdtu.edu.vn/", "https://ceca.tdtu.edu.vn/"]
+    },
+    {
+      "slug": "hutech_student_ai_hackathon_2027",
+      "name": "HUTECH Student AI Hackathon 2027",
+      "organizer": "Ho Chi Minh City University of Technology (HUTECH)",
+      "official_url": "https://aidt.hutech.edu.vn/vi/events/hackathon-ai-sinh-vien",
+      "type": "ai_hackathon",
+      "domains": ["artificial_intelligence", "software_engineering", "product_development", "innovation"],
+      "team_size": {"min": 3, "max": 5},
+      "registration_status_as_of_2026_12_19": "announced_details_pending",
+      "dates": {"event": "2027-10-30", "published_event_hours": "08:00-17:30"},
+      "eligibility_summary": "Student teams; verify institution, age, team and registration requirements when the organizer publishes the full rules.",
+      "historical_insights": {"status": "not_disclosed", "note": "Full rules, rubric, registration schedule and comparable prior-edition metrics were not available in the announcement reviewed."},
+      "sources": ["https://aidt.hutech.edu.vn/vi/events/hackathon-ai-sinh-vien"]
+    },
+    {
+      "slug": "rmit_hack_a_venture_2026",
+      "name": "RMIT Hack-A-Venture 2026",
+      "organizer": "RMIT University Vietnam",
+      "official_url": "https://www.rmithackaventure.com/",
+      "type": "startup_hackathon",
+      "domains": ["entrepreneurship", "business_model_design", "product_development", "pitching", "teamwork"],
+      "team_size": {"min": 3, "max": 4},
+      "registration_status_as_of_2026_12_19": "closed_round_2_completed",
+      "dates": {"registration": "2026-09-28/2026-11-01", "round_1": "2026-11-02/2026-11-15", "round_2": "2026-11-30/2026-12-13", "hack_day_and_pitching": "2027-01-20/2027-01-21"},
+      "eligibility_summary": "Nationwide university student teams of 3–4; the remaining event is for teams already qualified through earlier rounds.",
+      "historical_insights": {"status": "not_disclosed", "note": "No comparable multi-year participation or outcome metrics were verified from the official site reviewed."},
+      "sources": ["https://www.rmithackaventure.com/"]
+    }
+  ]
+}

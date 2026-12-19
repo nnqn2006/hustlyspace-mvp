@@ -63,3 +63,6 @@ __all__ += ["CompetitionTaxonomyReviewEvent"]
 
 from app.models.student_portfolio import StudentAchievement, StudentExperience
 __all__ += ["StudentAchievement", "StudentExperience"]
+
+from app.models.preparation import StudentPreparationPlan
+__all__ += ["StudentPreparationPlan"]
